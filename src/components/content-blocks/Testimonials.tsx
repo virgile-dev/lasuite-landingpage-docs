@@ -168,7 +168,7 @@ export const Testimonials: React.FC<{ testimonials: TestimonialType[] }> = ({
               alt=""
               width={48}
               height={48}
-              className="rounded-full"
+              className="rounded-full min-w-[48px]"
             />
           )}
           <div className="min-w-[200px] max-w-[300px]">
