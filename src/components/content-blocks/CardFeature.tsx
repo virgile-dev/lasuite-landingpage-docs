@@ -4,9 +4,12 @@ import { Button } from '@/components/ui-kit-v2/Button'
 import { Raw } from '@/components/Raw'
 
 export type FeatureItem = {
+  /** short text above the title */
+  label?: string
   title?: string
   description?: string
-  image?: { src: string; alt?: string }
+  /** cover: in a full card, fill the height and crop the right side */
+  image?: { src: string; alt?: string; cover?: boolean }
   icon?: React.ReactNode
   link?: { url: string; label: string; variant?: string }
   type?: 'full' | 'basic'
@@ -22,11 +25,27 @@ export const CardFeature: React.FC<{ item: FeatureItem }> = ({ item }) => {
   return (
     <div className={containerClasses}>
       <div className="flex-1 p-8 max-w-[500px]">
+        {item.label && (
+          <p className="text-sm font-medium text-brand-650 mb-1">
+            {item.label}
+          </p>
+        )}
         {item.title && <h4 className={titleClasses}>{item.title}</h4>}
         {item.description && (
           <Raw className="text-gray-550 mt-1.5 text-base">
             {item.description}
           </Raw>
+        )}
+        {item.link && (
+          <div className="mt-6">
+            <Button
+              href={item.link.url}
+              variant={item.link.variant || 'tertiary_brand_bordered'}
+              target={/^https?:\/\//.test(item.link.url) ? '_blank' : undefined}
+            >
+              {item.link.label}
+            </Button>
+          </div>
         )}
       </div>
       {hasImage && (
@@ -36,7 +55,7 @@ export const CardFeature: React.FC<{ item: FeatureItem }> = ({ item }) => {
             alt=""
             width={isFull ? 600 : 400}
             height={isFull ? 360 : 240}
-            className="w-full h-auto"
+            className={`w-full h-auto ${isFull && item.image!.cover ? 'md:h-full md:object-cover md:object-left-top' : ''}`}
           />
         </div>
       )}

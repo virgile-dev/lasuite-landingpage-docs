@@ -16,9 +16,11 @@ export type TestimonialType = {
   videoUrl?: string
 }
 
-export const Testimonials: React.FC<{ testimonials: TestimonialType[] }> = ({
-  testimonials,
-}) => {
+export const Testimonials: React.FC<{
+  testimonials: TestimonialType[]
+  /** always start with the first testimonial instead of a random one */
+  startWithFirst?: boolean
+}> = ({ testimonials, startWithFirst = false }) => {
   const t = useTranslations({ useFallback: true })
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isAnimating, setIsAnimating] = useState(false)
@@ -28,11 +30,11 @@ export const Testimonials: React.FC<{ testimonials: TestimonialType[] }> = ({
 
   // Random uniquement pour l'index initial
   useEffect(() => {
-    if (testimonials?.length) {
+    if (testimonials?.length && !startWithFirst) {
       const randomIdx = Math.floor(Math.random() * testimonials.length)
       setCurrentIndex(randomIdx)
     }
-  }, [testimonials?.length])
+  }, [testimonials?.length, startWithFirst])
 
   const isFirst = currentIndex === 0
   const isLast = currentIndex === total - 1

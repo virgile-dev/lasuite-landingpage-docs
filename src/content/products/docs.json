@@ -24,12 +24,12 @@
       ]
     },
     "hero": {
-      "title": "Rédigez les textes qui comptent, à plusieurs.",
-      "subtitle": "Docs est l'outil d'écriture collaboratif de l'État pour rédiger, partager et publier vos documents en toute simplicité.",
+      "title": "L'outil de prise de notes collaborative des agents de l'État.",
+      "subtitle": "Réunions, projets, procédures : toute l'équipe écrit dans le même document et partage une seule version à jour.",
       "alt_banner": "",
       "image": {
-        "src": "docs/docs_hero.png",
-        "alt": "Docs illustation apps - Illustration de Delacroix"
+        "src": "docs/hero-reunion.png",
+        "alt": "Compte rendu de réunion écrit à plusieurs dans Docs"
       },
       "links": [
         {
@@ -44,7 +44,7 @@
         }
       ],
       "social_proof": {
-        "title": "<strong>Quinze ministères</strong> et de nombreuses administrations utilisent déjà Docs",
+        "title": "<strong>50 000 utilisateurs chaque mois</strong>, dans quinze ministères et de nombreuses administrations",
         "items": [
           {
             "title": "Ministère de l'Éducation nationale et de la jeunesse",
@@ -66,77 +66,130 @@
             "title": "Gendarmerie nationale",
             "src": "logo/gendarmerienationale.svg"
           },
-          { "title": "Inrae", "src": "logo/inrae.svg" }
+          {
+            "title": "Inrae",
+            "src": "logo/inrae.svg"
+          }
         ]
       }
     },
+    "single_version": {
+      "title": "Toute l'équipe sur la même version.",
+      "content": "Un compte rendu envoyé pour relecture revient en plusieurs copies. Il faut les comparer, reporter les corrections, puis retrouver la bonne. Dans Docs, il n'y a qu'un document : chacun y écrit, et son lien mène toujours à la version à jour.",
+      "before": {
+        "title": "Par mail",
+        "files": [
+          "CR_réunion_v1.docx",
+          "CR_réunion_v1_Julien.docx",
+          "CR_réunion_v2.docx",
+          "CR_réunion_v2_Samira.docx",
+          "CR_réunion_v3_def.docx"
+        ],
+        "conclusion": "Cinq fichiers. Lequel est à jour ?"
+      },
+      "after": {
+        "title": "Avec Docs",
+        "document": "Réunion d'équipe du 11 janvier",
+        "status": "Modifié à l'instant",
+        "people": ["Samira", "Thomas", "Claire", "Julien"],
+        "peopleLabel": "écrivent en ce moment",
+        "history": "Les versions précédentes restent dans l'historique",
+        "conclusion": "Un seul lien, toujours à jour."
+      }
+    },
     "features": {
-      "title": "Fonctionnalités principales",
-      "_cta": { "title": "Regarder le film", "url": "#" },
+      "title": "Commencez par votre prochaine réunion.",
+      "content": "Pas besoin de tout changer d'un coup : une réunion suffit pour démarrer. L'espace de votre équipe se construit au fil des semaines.",
       "items": [
         {
+          "type": "",
+          "label": "Pendant la réunion",
+          "title": "Prenez les notes à plusieurs.",
+          "description": "Partez du modèle, partagez le lien, et chacun écrit en direct. L'ordre du jour, les décisions et les actions sont au même endroit.",
+          "link": {
+            "label": "Voir le modèle de réunion",
+            "url": "https://docs.numerique.gouv.fr/docs/b3b8bdbc-3e80-4908-bc49-1a7d9bd596f0/"
+          },
+          "image": {
+            "src": "docs/reunion.png",
+            "alt": ""
+          }
+        },
+        {
+          "type": "",
+          "label": "Juste après",
+          "title": "Le compte rendu est déjà écrit.",
+          "description": "Relisez, mentionnez un collègue avec @ pour le prévenir, puis envoyez le lien. Si vous avez transcrit la réunion avec Visio, la transcription arrive aussi dans Docs.",
+          "image": {
+            "src": "docs/compte-rendu.png",
+            "alt": ""
+          }
+        },
+        {
           "type": "full",
-          "title": "Prenez des notes, sans distraction.",
-          "description": "Ouvrez un document et commencez à écrire. Docs va à l'essentiel, son interface est pensée pour vous aider à vous concentrer sur ce qui compte : votre contenu.",
+          "label": "Au fil des semaines",
+          "title": "L'espace de votre équipe prend forme.",
+          "description": "Chaque compte rendu devient une page de l'espace d'équipe, à côté des procédures, de la feuille de route et du guide d'arrivée. Un nouveau collègue ouvre un seul lien et sait où chercher.",
+          "link": {
+            "label": "Voir le modèle d'espace d'équipe",
+            "url": "https://docs.numerique.gouv.fr/docs/e7a9f919-ebfa-4045-99bf-df982488011e/"
+          },
           "image": {
-            "src": "docs/context.png",
-            "alt": "Capture d’écran de la fonctionnalité notes"
+            "src": "docs/espace-equipe.png",
+            "alt": "",
+            "cover": true
           }
+        }
+      ]
+    },
+    "templates": {
+      "title": "D'autres modèles à dupliquer",
+      "items": [
+        {
+          "icon": "📊",
+          "title": "Comité de pilotage",
+          "description": "Le calendrier, les séances et le registre des décisions",
+          "url": "https://docs.numerique.gouv.fr/docs/4cf9335c-a90b-483c-98a1-5c5a7c0da559/"
         },
         {
-          "type": "",
-          "title": "Organisez vos connaissances.",
-          "description": "Créez des bases documentaires optimisées pour la recherche et la consultation grâce aux sous-documents.",
-          "image": {
-            "src": "docs/sousdocs.png",
-            "alt": "Capture d’écran de la fonctionnalité Organisation"
-          }
+          "icon": "⚖️",
+          "title": "Note de décision",
+          "description": "Comparer des options et faire trancher",
+          "url": "https://docs.numerique.gouv.fr/docs/d40afeee-cf7a-4884-985f-04e1011b8701/"
         },
         {
-          "type": "",
-          "title": "Partagez et collaborez en toute simplicité.",
-          "description": "Choisissez précisément qui voit, commente, édite — ou utilisez les liens de partage.",
-          "image": {
-            "src": "docs/share.png",
-            "alt": "Capture d’écran de la fonctionnalité Collaboration"
-          }
+          "icon": "🧭",
+          "title": "Cadrage projet",
+          "description": "Se mettre d'accord avant de lancer",
+          "url": "https://docs.numerique.gouv.fr/docs/4fc7fa4b-6330-4755-b05c-2cd42116da14/"
         },
         {
-          "type": "",
-          "title": "Exportez en un clic.",
-          "description": "Téléchargez vos documents à tout moment, dans le format de votre choix (PDF, Docx ou ODT).",
-          "image": {
-            "src": "docs/export.png",
-            "alt": "Capture d’écran de la fonctionnalité Export"
-          }
+          "icon": "🔁",
+          "title": "Retour d'expérience",
+          "description": "Tirer les leçons d'un événement ou d'une action",
+          "url": "https://docs.numerique.gouv.fr/docs/0ccc2b77-13dd-4a78-b0db-08ef86e9a598/"
         },
         {
-          "type": "",
-          "title": "Rédigez plus vite avec l'IA.",
-          "description": "L'assistant intégré à Docs vous aide à générer, corriger ou traduire vos textes en quelques secondes.",
-          "image": {
-            "alt": "Capture d’écran de la fonctionnalité intelligence artificielle",
-            "src": "docs/ai.png"
-          }
+          "icon": "😀",
+          "title": "Guide d'accueil",
+          "description": "Accompagner l'arrivée d'un nouvel agent",
+          "url": "https://docs.numerique.gouv.fr/docs/3f090dbb-8dd2-4432-9a2f-75e2413a5557/"
+        },
+        {
+          "icon": "📚",
+          "title": "Tous les modèles",
+          "description": "Parcourir la galerie complète",
+          "url": "https://docs.numerique.gouv.fr/docs/6de1e458-088f-4c71-a58d-b8606e7b1b64/"
         }
       ]
     },
     "testimonials": [
       {
-        "quote": "Je cherchais un outil alternatif aux éditeurs collaboratifs grand public et cela est chose faite avec Docs !",
-        "author": "Honoré Mendy",
-        "role": "Chef de la division de la radiodiffusion à l’ANFR",
+        "quote": "J'avais besoin d'un outil collaboratif de prise de notes à utiliser avec mes collègues, accessible partout, modifiable à plusieurs en même temps et avec une mise en page des notes simple, claire et efficace.",
+        "author": "Antoine Bouffard",
+        "role": "Ingénieur au LCPP (Préfecture de police)",
         "avatar": {
-          "src": "docs/testimonials/honore-mendy.jpg",
-          "alt": ""
-        }
-      },
-      {
-        "quote": "Simple à prendre en main, interface claire et collaboration fluide.",
-        "author": "James Chaigneaud",
-        "role": "Chargé des politiques artistiques et culturelles",
-        "avatar": {
-          "src": "docs/testimonials/james-chaineau.png",
+          "src": "docs/testimonials/antoine-bouffard.jpg",
           "alt": ""
         }
       },
@@ -150,11 +203,20 @@
         }
       },
       {
-        "quote": "J'avais besoin d'un outil collaboratif de prise de notes à utiliser avec mes collègues, accessible partout, modifiable à plusieurs en même temps et avec une mise en page des notes simple, claire et efficace.",
-        "author": "Antoine Bouffard",
-        "role": "Ingénieur au LCPP (Préfecture de police)",
+        "quote": "Simple à prendre en main, interface claire et collaboration fluide.",
+        "author": "James Chaigneaud",
+        "role": "Chargé des politiques artistiques et culturelles",
         "avatar": {
-          "src": "docs/testimonials/antoine-bouffard.jpg",
+          "src": "docs/testimonials/james-chaineau.png",
+          "alt": ""
+        }
+      },
+      {
+        "quote": "Je cherchais un outil alternatif aux éditeurs collaboratifs grand public et cela est chose faite avec Docs !",
+        "author": "Honoré Mendy",
+        "role": "Chef de la division de la radiodiffusion à l’ANFR",
+        "avatar": {
+          "src": "docs/testimonials/honore-mendy.jpg",
           "alt": ""
         }
       },
@@ -168,37 +230,162 @@
         }
       }
     ],
+    "when_to_use": {
+      "title": "Docs ou traitement de texte ?",
+      "content": "Docs est fait pour les documents que l'on écrit à plusieurs et que l'on met à jour. Quand la mise en page ou la signature compte autant que le texte, gardez votre traitement de texte.",
+      "headers": {
+        "document": "Document",
+        "tool": "Outil",
+        "reason": "Pourquoi"
+      },
+      "rows": [
+        {
+          "document": "Notes de réunion",
+          "tool": "Docs",
+          "docs": true,
+          "reason": "Prises sur le vif, à plusieurs"
+        },
+        {
+          "document": "Compte rendu interne",
+          "tool": "Docs",
+          "docs": true,
+          "reason": "Partagé par lien, corrigé au fil de l'eau"
+        },
+        {
+          "document": "Wiki d'équipe, procédures",
+          "tool": "Docs",
+          "docs": true,
+          "reason": "Pages reliées entre elles, une seule version à jour"
+        },
+        {
+          "document": "Brouillon d'une note collective",
+          "tool": "Docs, puis export",
+          "docs": true,
+          "reason": "Rédaction à plusieurs, mise en forme finale ensuite"
+        },
+        {
+          "document": "Rapport mis en page pour publication",
+          "tool": "Traitement de texte",
+          "docs": false,
+          "reason": "Mise en page avancée"
+        },
+        {
+          "document": "Courrier officiel, arrêté",
+          "tool": "Traitement de texte",
+          "docs": false,
+          "reason": "Modèle à en-tête, version signée qui fait foi"
+        }
+      ],
+      "footnote": "Vous pouvez passer de l'un à l'autre : importez un fichier .docx, exportez en .docx, .odt ou PDF.",
+      "link": {
+        "title": "Lire le guide « Quand utiliser Docs »",
+        "url": "https://docs.numerique.gouv.fr/docs/8e9adc56-9a22-4970-940f-eb3a5d81f25f/"
+      }
+    },
+    "upcoming": {
+      "tag": "Bientôt",
+      "title": "Vos docs, rangés dans Fichiers.",
+      "content": "Fichiers range les documents de votre équipe. Docs sert à les écrire et à les relier. Bientôt, vous retrouverez vos docs dans vos dossiers, à côté de vos tableurs, présentations et PDF.",
+      "image": {
+        "src": "docs/docs-dans-fichiers.png",
+        "alt": "Un dossier de Fichiers où des docs côtoient des tableurs et un PDF"
+      },
+      "links": [
+        {
+          "title": "Découvrir Fichiers",
+          "url": "/produits/fichiers",
+          "type": "primary_brand"
+        },
+        {
+          "title": "Feuille de route de Fichiers",
+          "url": "https://docs.numerique.gouv.fr/docs/389a879e-5929-4e72-bbf9-9e9fe9e234a5/",
+          "type": "tertiary_brand_bordered"
+        }
+      ],
+      "next": {
+        "title": "Aussi en préparation dans Docs",
+        "items": [
+          "La recherche dans le contenu des documents",
+          "L'attribution des modifications, pour savoir qui a écrit quoi",
+          "L'import des fichiers .odt"
+        ],
+        "link": {
+          "title": "Feuille de route de Docs",
+          "url": "https://docs.numerique.gouv.fr/docs/406b1ea6-17fb-489b-b06c-b8e95c755306/"
+        }
+      }
+    },
+    "ai": {
+      "title": "Une IA souveraine pour relire et résumer.",
+      "content": "Elle s'appuie sur des modèles Mistral, servis par Albert API : un service opéré par la DINUM et hébergé en SecNumCloud. Vos requêtes ne servent pas à entraîner des modèles.",
+      "items": [
+        {
+          "type": "",
+          "title": "Dans votre document.",
+          "description": "Sélectionnez un passage : l'IA le reformule, le résume, le corrige ou le traduit.",
+          "link": {
+            "label": "Utiliser l'IA dans Docs",
+            "url": "https://docs.numerique.gouv.fr/docs/ae3d212d-1bf6-4d67-a524-b34fba59ca51/"
+          },
+          "image": {
+            "src": "docs/ai.png",
+            "alt": ""
+          }
+        },
+        {
+          "type": "",
+          "title": "Avec L'Assistant.",
+          "description": "Collez le lien d'un doc dans L'Assistant de LaSuite et posez vos questions sur son contenu.",
+          "link": {
+            "label": "Utiliser L'Assistant",
+            "url": "https://docs.numerique.gouv.fr/docs/04420005-84f1-43d8-8761-0e8148cfc5eb/"
+          },
+          "image": {
+            "src": "docs/assistant.png",
+            "alt": ""
+          }
+        }
+      ]
+    },
     "faq": {
       "title": "Questions fréquentes",
       "content": "Voici une liste des questions les plus fréquemment posées concernant Docs.",
       "questions": [
         {
-          "q": "Ce nouvel outil va-t-il durer dans le temps ?",
-          "a": "Docs est opéré par la DINUM à partir de briques open-source et constitue un élément central de la feuille de route numérique de l’État en matière de souveraineté. Au-delà de cette dimension stratégique, sa résilience et sa pérennité tiennent à son indépendance vis-à-vis de contrats externes, à la contribution de plusieurs administrations, ainsi qu’à son usage interministériel, que ce soit sur l’instance de la DINUM ou sur des instances dédiées."
+          "q": "Quelle est la différence entre Docs et Fichiers ?",
+          "a": "Docs sert à écrire à plusieurs et à relier des pages entre elles. Fichiers sert à stocker et à ranger tous types de documents. C'est pourquoi Docs ne propose pas de dossiers : vos docs pourront bientôt être rangés dans ceux de Fichiers."
         },
         {
-          "q": "Que propose Docs par rapport à d'autres applications de traitement de texte ?",
-          "a": "Docs rend l'écriture simple et collaborative. Vous bénéficiez d'une co-édition en temps réel, de commentaires avec suivi des modifications (bientôt disponible) et d'un historique des versions intégré. Il utilise des formats ouverts, exporte en PDF/Word/ODT et inclut un assistant intégré pour réécrire ou condenser du texte sans quitter la page."
+          "q": "Docs remplace-t-il mon traitement de texte ?",
+          "a": "Non. Docs convient aux documents qui évoluent et s'écrivent à plusieurs. Gardez votre traitement de texte pour une mise en page avancée, un document à signer ou une relecture avec suivi des modifications, que Docs ne propose pas encore."
         },
         {
-          "q": "Quel niveau de sécurité puis-je attendre ?",
-          "a": "Docs a bénéficié d'une homologation de sécurité approfondie (bug bounty, audits externes de l'infrastructure et du code, etc.) par le RSSI de la DINUM. Docs est hébergé chez OutScale SecNumCloud et est opéré par les équipes de la DINUM. Docs n'est pas adapté pour le contenu classé \"Diffusion Restreinte\"."
-        },
-        {
-          "q": "Puis-je verrouiller un document ?",
-          "a": "Non. Sauf si vous retirez les droits d'édition aux utilisateurs en question. Si un utilisateur a des droits d'édition, il peut modifier le document."
-        },
-        {
-          "q": "Puis-je partager un document avec des personnes externes ?",
+          "q": "Puis-je partager un document avec des personnes externes ?",
           "a": "Oui. Pour un accès restreint, seules les personnes pouvant utiliser ProConnect peuvent collaborer avec vous. Vous pouvez aussi utiliser la fonction de partage de lien pour collaborer avec des utilisateurs non authentifiés."
         },
         {
-          "q": "Puis-je exporter mes Docs en format Word, PDF ou ODT ?",
-          "a": "Oui, vous pouvez exporter votre fichier en Word, PDF ou ODT."
+          "q": "Puis-je revenir à une version précédente ?",
+          "a": "Oui. Docs conserve les versions successives d'un document. Ses administrateurs et propriétaires peuvent les consulter et les restaurer."
         },
         {
-          "q": "Où puis-je consulter les informations légales (accessibilité, données personnelles etc.) concernant LaSuite Docs ?",
-          "a": "Voici la liste des pages que vous pouvez consulter :<br>- <a href=\"/legal/docs/donnees-personnelles-cookies\">Données personnelles et cookies</a><br>- <a href=\"/legal/docs/modalite-utilisation\">Modalité d'utilisation</a><br>- <a href=\"/legal/docs/declaration-accessibilite\">Déclaration d'accessibilité</a><br>- <a href=\"/legal/docs\">Mentions légales</a>"
+          "q": "Puis-je verrouiller un document ?",
+          "a": "Pas directement, mais vous pouvez retirer les droits d'édition aux personnes concernées. Toute personne qui a ces droits peut modifier le document."
+        },
+        {
+          "q": "Puis-je exporter mes docs ?",
+          "a": "Oui, en PDF, .docx, .odt, HTML ou Markdown."
+        },
+        {
+          "q": "Quel niveau de sécurité puis-je attendre ?",
+          "a": "Docs a bénéficié d'une homologation de sécurité approfondie (bug bounty, audits externes de l'infrastructure et du code, etc.) par le RSSI de la DINUM. Docs est hébergé chez Outscale, en SecNumCloud, et opéré par les équipes de la DINUM. Docs n'est pas adapté aux documents « Diffusion Restreinte » ni aux données de santé."
+        },
+        {
+          "q": "Docs va-t-il durer dans le temps ?",
+          "a": "Docs est opéré par la DINUM à partir de briques open-source et constitue un élément central de la feuille de route numérique de l’État en matière de souveraineté. Au-delà de cette dimension stratégique, sa résilience et sa pérennité tiennent à son indépendance vis-à-vis de contrats externes, à la contribution de plusieurs administrations, ainsi qu’à son usage interministériel, que ce soit sur l’instance de la DINUM ou sur des instances dédiées."
+        },
+        {
+          "q": "Où puis-je consulter les informations légales (accessibilité, données personnelles etc.) concernant LaSuite Docs ?",
+          "a": "Voici la liste des pages que vous pouvez consulter :<br>- <a href=\"/legal/docs/donnees-personnelles-cookies\">Données personnelles et cookies</a><br>- <a href=\"/legal/docs/modalite-utilisation\">Modalité d'utilisation</a><br>- <a href=\"/legal/docs/declaration-accessibilite\">Déclaration d'accessibilité</a><br>- <a href=\"/legal/docs\">Mentions légales</a>"
         }
       ],
       "links": [
@@ -222,87 +409,21 @@
         }
       ]
     },
-    "advantages": {
-      "title": "Principaux avantages",
-      "content": "Conçu pour un impact durable et une véritable indépendance numérique.",
-      "items": [
-        {
-          "icone": "public",
-          "title": "Ouvert à tous les agents de l’État",
-          "description": "Accédez à toutes les applications de LaSuite à travers ProConnect."
-        },
-        {
-          "icone": "workspace",
-          "title": "Commun numérique",
-          "description": "Code ouvert et auditable, sans verrou fournisseur. Réutilisable et co-construit selon les besoins du service public."
-        },
-        {
-          "icone": "espace_lock",
-          "title": "Hébergé en France",
-          "description": "Hébergement SecNumCloud. Données stockées et traitées en France : résidence et juridiction claires. Gouvernance vérifiable et sous votre contrôle."
-        },
-        {
-          "icone": "shield_person",
-          "title": "Sécurisé",
-          "description": "Homologué conforme au RGS. Chiffrement en transit, contrôles d’accès stricts, journaux d’audit détaillés. Conforme RGPD. Fonctions d’IA activables et configurables selon vos politiques."
-        },
-        {
-          "icone": "published",
-          "title": "Durable et réversible",
-          "description": "Formats ouverts. Export en un clic (PDF, Word, ODT). Sauvegardes et scénarios de migration pour garantir la continuité dans le temps."
-        },
-        {
-          "icone": "person",
-          "title": "Accessible",
-          "description": "Prise en compte de l'accessibilité numérique, amélioration continue (audit prévu fin 2025)."
-        }
-      ]
-    },
-    "roadmap": {
-      "title": "Feuille de route",
-      "content": "Feuille de route prévisionnelle, guidée par vos retours : prochaines sorties, améliorations et expérimentations.",
-      "items": [
-        {
-          "src": "docs/roadmap/formules.png",
-          "alt": "Formules et diagrammes"
-        },
-        {
-          "src": "docs/roadmap/suivi.png",
-          "alt": "Suivi des changements"
-        },
-        {
-          "src": "docs/roadmap/collab.png",
-          "alt": "Collaboration avec les commentaires - Fonctionnalité implémentée"
-        },
-        {
-          "src": "docs/roadmap/import.png",
-          "alt": "Importation des nouveaux formats : Docx et Markdown - Fonctionnalité implémentée"
-        },
-        {
-          "src": "docs/roadmap/more.png",
-          "alt": "Plus de fonctionnalités secrètes"
-        }
-      ],
-      "link": {
-        "title": "Voir la feuille de route publique",
-        "url": "https://docs.numerique.gouv.fr/docs/406b1ea6-17fb-489b-b06c-b8e95c755306/"
-      }
-    },
     "cta": {
-      "description": "Rédigez, collaborez et décidez ensemble, au même endroit.",
+      "description": "Ouvrez un doc pour votre prochaine réunion.",
       "button": {
-        "title_desktop": "Commencer à créer sur Docs maintenant",
-        "title_mobile": "Commencer à créer sur Docs",
+        "title_desktop": "Commencer sur Docs",
+        "title_mobile": "Commencer sur Docs",
         "path": "https://docs.numerique.gouv.fr/api/v1.0/authenticate/"
       },
       "image": {
-        "src": "docs/cta/image_cta.png",
+        "src": "docs/cta/espace-equipe.png",
         "alt": ""
       }
     },
     "decisions": {
       "title": "Proposez Docs à vos équipes",
-      "content": "Pour les DSI, RSSI et directions métiers : découvrez LaSuite, l’espace de travail souverain et open source du secteur public, dans lequel s’intègre Docs.<br /> <br />LaSuite réunit des outils cohérents, hébergés en France (SecNumCloud), avec un haut niveau de sécurité et une gouvernance publique maîtrisée. C’est une alternative aux solutions propriétaires : collaboration simple, données sécurisées, coûts de licences réduits, sans verrouillage ni engagement, avec une feuille de route pluriannuelle. Docs s’intègre de manière fluide avec Visio, Tchap et vos systèmes d’information existants.<br /><br />Évaluez LaSuite en toute confiance : réservez un échange avec nos équipes. Nous passerons en revue l’architecture, la sécurité et les modes de déploiement pour définir un pilote adapté à votre organisation.",
+      "content": "Docs fait partie de LaSuite, l'espace de travail souverain et open source du secteur public, avec Visio, Tchap, Fichiers et Grist.<br /><br />DSI, RSSI ou direction métier, réservez un échange avec nos équipes. Nous passerons en revue l'architecture, la sécurité et les modes de déploiement, pour définir un pilote adapté à votre organisation.",
       "button": {
         "title": "Prendre rendez-vous",
         "url": "/rendez-vous"
@@ -312,8 +433,41 @@
         "alt": ""
       }
     },
+    "guarantees": {
+      "title": "Ce qu'il faut savoir avant de déployer.",
+      "warning": {
+        "title": "Les limites d'usage",
+        "content": "Docs ne convient ni aux documents « Diffusion Restreinte », ni aux données de santé."
+      },
+      "items": [
+        {
+          "title": "Hébergé en France",
+          "description": "Hébergement SecNumCloud chez Outscale. Les données sont stockées et traitées en France."
+        },
+        {
+          "title": "Homologué",
+          "description": "Homologation conforme au RGS, audits externes et bug bounty. Chiffrement en transit, contrôles d'accès, journaux d'audit. Conforme au RGPD."
+        },
+        {
+          "title": "Open source",
+          "description": "Code publié sous licence MIT. L'Allemagne (ZenDiS), les Pays-Bas (MinBZK) et la Commission européenne participent aux évolutions. <a class=\"underline\" href=\"https://github.com/suitenumerique/docs\">Voir le code source</a>"
+        },
+        {
+          "title": "Réversible",
+          "description": "Aucun verrou fournisseur : les documents s'exportent en .docx, .odt, PDF, HTML et Markdown."
+        },
+        {
+          "title": "IA configurable",
+          "description": "Les fonctions d'IA s'activent et se configurent selon la politique de votre organisation."
+        },
+        {
+          "title": "Accessibilité partielle",
+          "description": "63 % des critères du RGAA sont respectés, selon l'audit de mai 2026. L'écriture à plusieurs n'est pas encore compatible avec les lecteurs d'écran. <a class=\"underline\" href=\"/legal/docs/declaration-accessibilite\">Lire la déclaration</a>"
+        }
+      ]
+    },
     "footer": {
-      "text": "Simple. Open-source. <br /> Conçu pour le service public de demain.",
+      "text": "La prise de notes collaborative des agents de l'État.<br /> Open source, opérée par la DINUM.",
       "links": [
         {
           "title": "Essayer maintenant",
