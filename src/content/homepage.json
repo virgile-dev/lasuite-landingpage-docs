@@ -95,7 +95,7 @@
         "basedOn": "Développé à partir de <a class=\"inline-block font-bold text-primary-text\" target=\"new\" href=\"https://www.getgrist.com\">Grist</a>"
       },
       "Docs": {
-        "description": "L'éditeur de texte collaboratif qui privilégie le contenu sur la mise en forme.",
+        "description": "L'outil de prise de notes collaborative&nbsp;: écrivez à plusieurs en direct, sans jamais chercher la bonne version.",
         "button": "Découvrir Docs",
         "basedOn": "Développé à partir de <a class=\"inline-block font-bold text-primary-text\" target=\"new\" href=\"https://www.blocknotejs.org\">BlockNoteJS</a> et d'autres bibliothèques JavaScript."
       },
