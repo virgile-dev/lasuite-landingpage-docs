@@ -25,7 +25,7 @@
     },
     "hero": {
       "title": "L'outil de prise de notes collaborative des agents de l'État.",
-      "subtitle": "Comptes rendus, documentation d'équipe, wiki projet : tout le monde écrit en même temps, dans un seul document.",
+      "subtitle": "En réunion, toute l'équipe écrit en même temps dans le même document.",
       "alt_banner": "",
       "image": {
         "src": "docs/hero-reunion.png",
@@ -91,22 +91,10 @@
         "title": "Avec Docs",
         "document": "Réunion d'équipe du 11 janvier",
         "status": "Modifié à l'instant",
-        "live": [
-          {
-            "text": "L'accueil ouvre à 8 h 30",
-            "person": "Samira"
-          },
-          {
-            "text": "Deux agents le mercredi",
-            "person": "Thomas"
-          },
-          {
-            "text": "Affiche à mettre à jour",
-            "person": "Julien"
-          }
-        ],
+        "people": ["Samira", "Thomas", "Claire", "Julien"],
+        "peopleLabel": "écrivent en ce moment",
         "history": "Les versions précédentes restent dans l'historique",
-        "conclusion": "Trois personnes écrivent. Un seul document, à jour."
+        "conclusion": "Un seul lien, toujours à jour."
       }
     },
     "features": {
@@ -143,8 +131,8 @@
           "title": "Votre espace documentaire prend forme.",
           "description": "Documentation d'équipe, wiki projet, procédures : chaque compte rendu rejoint des pages reliées entre elles. Un nouveau collègue ouvre un seul lien et sait où chercher.",
           "link": {
-            "label": "Voir le modèle de pilotage",
-            "url": "https://docs.numerique.gouv.fr/docs/4cf9335c-a90b-483c-98a1-5c5a7c0da559/"
+            "label": "Modèle « Espace d'équipe »",
+            "url": "https://docs.numerique.gouv.fr/docs/e7a9f919-ebfa-4045-99bf-df982488011e/"
           },
           "image": {
             "src": "docs/espace-projet.png",
@@ -158,10 +146,10 @@
       "title": "D'autres modèles à dupliquer",
       "items": [
         {
-          "icon": "🏠",
-          "title": "Documentation d'équipe",
-          "description": "Les réunions, les procédures et qui fait quoi",
-          "url": "https://docs.numerique.gouv.fr/docs/e7a9f919-ebfa-4045-99bf-df982488011e/"
+          "icon": "📊",
+          "title": "Comité de pilotage",
+          "description": "Le calendrier, les séances et le registre des décisions",
+          "url": "https://docs.numerique.gouv.fr/docs/4cf9335c-a90b-483c-98a1-5c5a7c0da559/"
         },
         {
           "icon": "⚖️",
