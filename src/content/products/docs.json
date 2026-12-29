@@ -25,7 +25,7 @@
     },
     "hero": {
       "title": "L'outil de prise de notes collaborative des agents de l'État.",
-      "subtitle": "Réunions, projets, procédures : toute l'équipe écrit dans le même document et partage une seule version à jour.",
+      "subtitle": "Comptes rendus, documentation d'équipe, wiki projet : tout le monde écrit en même temps, dans un seul document.",
       "alt_banner": "",
       "image": {
         "src": "docs/hero-reunion.png",
@@ -74,8 +74,8 @@
       }
     },
     "single_version": {
-      "title": "Toute l'équipe sur la même version.",
-      "content": "Un compte rendu envoyé pour relecture revient en plusieurs copies. Il faut les comparer, reporter les corrections, puis retrouver la bonne. Dans Docs, il n'y a qu'un document : chacun y écrit, et son lien mène toujours à la version à jour.",
+      "title": "Une seule version, parce que tout le monde écrit en même temps.",
+      "content": "Vous voyez vos collègues écrire en direct, dans le même paragraphe s'il le faut. Personne n'attend son tour, rien n'est verrouillé, et il n'y a aucune copie à fusionner. Si votre connexion coupe, continuez : vos modifications se synchronisent à son retour.",
       "before": {
         "title": "Par mail",
         "files": [
@@ -91,15 +91,27 @@
         "title": "Avec Docs",
         "document": "Réunion d'équipe du 11 janvier",
         "status": "Modifié à l'instant",
-        "people": ["Samira", "Thomas", "Claire", "Julien"],
-        "peopleLabel": "écrivent en ce moment",
+        "live": [
+          {
+            "text": "L'accueil ouvre à 8 h 30",
+            "person": "Samira"
+          },
+          {
+            "text": "Deux agents le mercredi",
+            "person": "Thomas"
+          },
+          {
+            "text": "Affiche à mettre à jour",
+            "person": "Julien"
+          }
+        ],
         "history": "Les versions précédentes restent dans l'historique",
-        "conclusion": "Un seul lien, toujours à jour."
+        "conclusion": "Trois personnes écrivent. Un seul document, à jour."
       }
     },
     "features": {
       "title": "Commencez par votre prochaine réunion.",
-      "content": "Pas besoin de tout changer d'un coup : une réunion suffit pour démarrer. L'espace de votre équipe ou de votre projet se construit au fil des semaines.",
+      "content": "Pas besoin de tout changer d'un coup : une réunion suffit pour démarrer. Votre espace documentaire se construit au fil des semaines.",
       "items": [
         {
           "type": "",
@@ -118,27 +130,18 @@
         {
           "type": "",
           "label": "Juste après",
-          "title": "Le compte rendu est déjà écrit.",
-          "description": "Relisez, mentionnez un collègue avec @ pour le prévenir, puis envoyez le lien. Si vous avez transcrit la réunion avec Visio, la transcription arrive aussi dans Docs.",
+          "title": "Chacun relit quand il peut.",
+          "description": "Commentez un passage et mentionnez un collègue avec @ : il est prévenu par e-mail et répond dans le document. Le compte rendu avance sans nouvelle réunion ni pièce jointe.",
           "image": {
-            "src": "docs/compte-rendu.png",
+            "src": "docs/commentaires.png",
             "alt": ""
-          }
-        },
-        {
-          "type": "quote",
-          "quote": "Retour d'expérience après une réunion d’1h30 sur Visio : transcription immédiatement disponible sur Docs, synthèse de 2 pages générée avec l’Assistant IA, relecture rapide et compte rendu envoyé 20 minutes après la fin. 100 % satisfait !",
-          "author": "Eric Hazane",
-          "role": "Délégué Régional Normandie - ANSSI",
-          "avatar": {
-            "src": "home/testimonials/eric_hazane.png"
           }
         },
         {
           "type": "full",
           "label": "Au fil des semaines",
-          "title": "L'espace de projet prend forme.",
-          "description": "Chaque compte rendu devient une page de l'espace de projet, à côté du cadrage, du calendrier et des décisions. Un nouveau collègue ouvre un seul lien et sait où chercher.",
+          "title": "Votre espace documentaire prend forme.",
+          "description": "Documentation d'équipe, wiki projet, procédures : chaque compte rendu rejoint des pages reliées entre elles. Un nouveau collègue ouvre un seul lien et sait où chercher.",
           "link": {
             "label": "Voir le modèle de pilotage",
             "url": "https://docs.numerique.gouv.fr/docs/4cf9335c-a90b-483c-98a1-5c5a7c0da559/"
@@ -156,7 +159,7 @@
       "items": [
         {
           "icon": "🏠",
-          "title": "Espace d'équipe",
+          "title": "Documentation d'équipe",
           "description": "Les réunions, les procédures et qui fait quoi",
           "url": "https://docs.numerique.gouv.fr/docs/e7a9f919-ebfa-4045-99bf-df982488011e/"
         },
@@ -258,16 +261,16 @@
           "document": "Compte rendu interne",
           "tool": "Docs",
           "docs": true,
-          "reason": "Partagé par lien, corrigé au fil de l'eau"
+          "reason": "Partagé par lien, commenté et corrigé au fil de l'eau"
         },
         {
-          "document": "Espace de projet",
+          "document": "Wiki projet",
           "tool": "Docs",
           "docs": true,
           "reason": "Cadrage, réunions et décisions au même endroit"
         },
         {
-          "document": "Wiki d'équipe, procédures",
+          "document": "Documentation d'équipe, procédures",
           "tool": "Docs",
           "docs": true,
           "reason": "Pages reliées entre elles, une seule version à jour"
@@ -300,10 +303,10 @@
     "upcoming": {
       "tag": "Bientôt",
       "title": "Vos docs, rangés dans Fichiers.",
-      "content": "Fichiers range les documents de votre équipe et de vos projets. Docs sert à les écrire et à les relier. Bientôt, vous retrouverez vos docs dans vos dossiers, à côté de vos tableurs, présentations et PDF.",
+      "content": "Votre documentation interne et vos comptes rendus apparaîtront dans vos dossiers Fichiers, à côté des tableurs, des présentations et des PDF. Vous continuerez à les écrire et à les relier dans Docs.",
       "image": {
         "src": "docs/docs-dans-fichiers.png",
-        "alt": "Un dossier de Fichiers où des docs côtoient des tableurs et un PDF"
+        "alt": "Un dossier de Fichiers : deux docs, « Documentation interne » et « Réunions hebdomadaires », en tête de liste, puis des tableurs et un PDF"
       },
       "links": [
         {
@@ -350,16 +353,25 @@
         {
           "type": "",
           "title": "De la transcription au compte rendu.",
-          "description": "Vos transcriptions de Visio et de Transcripts s'ouvrent dans Docs. Partagez-les, déplacez-les dans un espace d'équipe ou de projet, et demandez à l'IA d'en faire un compte rendu.",
+          "description": "Vos transcriptions de Visio et de Transcripts s'ouvrent dans Docs. Partagez-les, rangez-les dans votre espace documentaire, et demandez à l'IA d'en faire un compte rendu.",
           "image": {
             "src": "docs/transcription-ia.png",
             "alt": ""
           }
         },
         {
+          "type": "quote",
+          "quote": "Retour d'expérience après une réunion d’1h30 sur Visio : transcription immédiatement disponible sur Docs, synthèse de 2 pages générée avec l’Assistant IA, relecture rapide et compte rendu envoyé 20 minutes après la fin. 100 % satisfait !",
+          "author": "Eric Hazane",
+          "role": "Délégué Régional Normandie - ANSSI",
+          "avatar": {
+            "src": "home/testimonials/eric_hazane.png"
+          }
+        },
+        {
           "type": "",
           "title": "De Docs à L'Assistant.",
-          "description": "Collez le lien d'un compte rendu et demandez quelles actions restent à faire.",
+          "description": "Collez le lien d'une note et demandez comment la rendre plus convaincante. L'Assistant la lit, cherche sur le web et cite ses sources.",
           "link": {
             "label": "Utiliser L'Assistant",
             "url": "https://docs.numerique.gouv.fr/docs/04420005-84f1-43d8-8761-0e8148cfc5eb/"
@@ -372,7 +384,7 @@
         {
           "type": "",
           "title": "De L'Assistant à Docs.",
-          "description": "Ouvrez une réponse dans un doc pour la corriger et la partager.",
+          "description": "Demandez un déroulé d'atelier, un plan ou une synthèse, puis ouvrez la réponse dans un doc pour l'ajuster et la partager.",
           "image": {
             "src": "docs/assistant-vers-docs.png",
             "alt": ""
@@ -386,7 +398,7 @@
       "questions": [
         {
           "q": "Quelle est la différence entre Docs et Fichiers ?",
-          "a": "Docs sert à écrire à plusieurs et à relier des pages entre elles. Fichiers sert à stocker et à ranger tous types de documents. C'est pourquoi Docs ne propose pas de dossiers : vos docs pourront bientôt être rangés dans ceux de Fichiers."
+          "a": "Docs sert à écrire à plusieurs et à relier des pages entre elles, pour une documentation d'équipe ou un wiki projet. Fichiers sert à stocker et à ranger tous types de documents. C'est pourquoi Docs ne propose pas de dossiers : vos docs pourront bientôt être rangés dans ceux de Fichiers."
         },
         {
           "q": "Docs remplace-t-il mon traitement de texte ?",
@@ -468,10 +480,6 @@
     },
     "guarantees": {
       "title": "Ce qu'il faut savoir avant de déployer.",
-      "warning": {
-        "title": "Les limites d'usage",
-        "content": "Docs ne convient ni aux documents « Diffusion Restreinte », ni aux données de santé."
-      },
       "items": [
         {
           "title": "Hébergé en France",
@@ -490,8 +498,8 @@
           "description": "Aucun verrou fournisseur : les documents s'exportent en .docx, .odt, PDF, HTML et Markdown."
         },
         {
-          "title": "IA configurable",
-          "description": "Les fonctions d'IA s'activent et se configurent selon la politique de votre organisation."
+          "title": "Les limites d'usage",
+          "description": "Docs ne convient ni aux documents « Diffusion Restreinte », ni aux données de santé."
         },
         {
           "title": "Accessibilité partielle",

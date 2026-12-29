@@ -1,22 +1,15 @@
 import React from 'react'
-import WarningAmberIcon from '@mui/icons-material/WarningAmber'
 import { Raw } from '@/components/Raw'
 
 type GuaranteesData = {
   title?: string
-  warning?: { title: string; content: string }
   items?: { title: string; description: string }[]
 }
 
 /**
- * Hosting, security and compliance facts for IT and security officers,
- * with the usage limits stated first.
+ * Hosting, security, compliance and usage limits, for IT and security officers.
  */
-export const Guarantees: React.FC<GuaranteesData> = ({
-  title,
-  warning,
-  items,
-}) => {
+export const Guarantees: React.FC<GuaranteesData> = ({ title, items }) => {
   if (!items || items.length === 0) return null
 
   return (
@@ -25,17 +18,6 @@ export const Guarantees: React.FC<GuaranteesData> = ({
         <h3 className="text-gray-850 text-3xl font-bold pb-6 md:pb-8">
           {title}
         </h3>
-      )}
-      {warning && (
-        <div className="flex items-start gap-3 rounded-lg bg-warning-1 text-warning-text p-4 md:p-6 mb-6 md:mb-8">
-          <WarningAmberIcon className="shrink-0" aria-hidden="true" />
-          <div>
-            <h4 className="!text-warning-text text-base font-bold">
-              {warning.title}
-            </h4>
-            <p className="text-base">{warning.content}</p>
-          </div>
-        </div>
       )}
       <ul
         role="list"

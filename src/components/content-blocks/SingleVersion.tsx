@@ -11,8 +11,8 @@ type SingleVersionData = {
     title: string
     document: string
     status: string
-    people: string[]
-    peopleLabel: string
+    /** lines being written right now, each with its author's cursor */
+    live: { text: string; person: string }[]
     history: string
     conclusion: string
   }
@@ -22,8 +22,8 @@ type SingleVersionData = {
 const cursorClasses = [
   'bg-[#2F7D32]',
   'bg-[#A8483B]',
-  'bg-[#7B4FA3]',
   'bg-[#0E7490]',
+  'bg-[#7B4FA3]',
 ]
 
 const cardClasses = 'flex flex-col rounded-lg border p-6 md:p-8'
@@ -31,7 +31,8 @@ const cardTitleClasses = 'text-xl font-bold mb-4'
 const conclusionClasses = 'mt-auto pt-6 text-base font-medium text-gray-850'
 
 /**
- * Compares the copies of a file sent by email with a single shared doc.
+ * Compares the copies of a file sent by email with a single doc that
+ * several people write at the same time.
  */
 export const SingleVersion: React.FC<SingleVersionData> = ({
   title,
@@ -43,7 +44,7 @@ export const SingleVersion: React.FC<SingleVersionData> = ({
 
   return (
     <div className="max-w-container mx-auto w-[100%] px-6 md:px-3 xl:px-0 py-12 md:py-[120px]">
-      <h3 className="text-gray-850 md:text-[2.75rem] text-3xl sm:leading-[42px] md:leading-[48px] font-bold pb-6">
+      <h3 className="text-gray-850 md:text-[2.75rem] text-3xl sm:leading-[42px] md:leading-[48px] font-bold pb-6 text-balance">
         {title}
       </h3>
       {content && (
@@ -86,17 +87,31 @@ export const SingleVersion: React.FC<SingleVersionData> = ({
                 <p className="text-sm text-gray-550">{after.status}</p>
               </div>
             </div>
-            <p className="mt-4 pt-4 border-t border-gray-100 flex flex-wrap items-center gap-2 text-sm text-gray-600">
-              {after.people.map((name, index) => (
-                <span
-                  key={name}
-                  className={`rounded px-2 py-0.5 font-medium text-white ${cursorClasses[index % cursorClasses.length]}`}
-                >
-                  {name}
-                </span>
-              ))}
-              <span>{after.peopleLabel}</span>
-            </p>
+            <ul
+              role="list"
+              className="list-none p-0 m-0 mt-4 pt-4 border-t border-gray-100 flex flex-col gap-3"
+            >
+              {after.live.map(({ text, person }, index) => {
+                const cursor = cursorClasses[index % cursorClasses.length]
+                return (
+                  <li
+                    key={person}
+                    className="flex items-center text-base text-gray-850"
+                  >
+                    {text}
+                    <span
+                      className={`ml-0.5 h-6 w-0.5 shrink-0 ${cursor}`}
+                      aria-hidden="true"
+                    />
+                    <span
+                      className={`rounded-r px-2 py-0.5 text-sm font-medium text-white ${cursor}`}
+                    >
+                      {person}
+                    </span>
+                  </li>
+                )
+              })}
+            </ul>
             <p className="mt-4 pt-4 border-t border-gray-100 flex items-center gap-3 text-sm text-gray-600">
               <HistoryIcon
                 fontSize="small"
