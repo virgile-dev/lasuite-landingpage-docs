@@ -9,6 +9,8 @@ type SingleVersionData = {
   before?: { title: string; files: string[]; conclusion: string }
   after?: {
     title: string
+    /** where the doc is kept, from the top page down */
+    location?: string[]
     document: string
     status: string
     people: string[]
@@ -43,7 +45,7 @@ export const SingleVersion: React.FC<SingleVersionData> = ({
 
   return (
     <div className="max-w-container mx-auto w-[100%] px-6 md:px-3 xl:px-0 py-12 md:py-[120px]">
-      <h3 className="text-gray-850 md:text-[2.75rem] text-3xl sm:leading-[42px] md:leading-[48px] font-bold pb-6">
+      <h3 className="text-gray-850 whitespace-pre-line md:text-[2.75rem] text-3xl sm:leading-[42px] md:leading-[48px] font-bold pb-6">
         {title}
       </h3>
       {content && (
@@ -80,6 +82,11 @@ export const SingleVersion: React.FC<SingleVersionData> = ({
                 aria-hidden="true"
               />
               <div className="min-w-0">
+                {after.location && (
+                  <p className="text-sm text-gray-550">
+                    {after.location.join(' › ')}
+                  </p>
+                )}
                 <p className="text-base font-medium text-gray-850">
                   {after.document}
                 </p>

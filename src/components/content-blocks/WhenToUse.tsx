@@ -13,6 +13,8 @@ type WhenToUseData = {
     reason: string
   }[]
   footnote?: string
+  /** what is still being built, without a date */
+  upcoming?: string
   link?: { title: string; url: string }
 }
 
@@ -26,6 +28,7 @@ export const WhenToUse: React.FC<WhenToUseData> = ({
   headers,
   rows,
   footnote,
+  upcoming,
   link,
 }) => {
   if (!headers || !rows || rows.length === 0) return null
@@ -96,7 +99,10 @@ export const WhenToUse: React.FC<WhenToUseData> = ({
         </table>
       </div>
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mt-6">
-        {footnote && <p className="text-gray-550 text-base">{footnote}</p>}
+        <div className="flex flex-col gap-2 text-gray-550 text-base">
+          {footnote && <p>{footnote}</p>}
+          {upcoming && <p>{upcoming}</p>}
+        </div>
         {link && (
           <Button
             href={link.url}

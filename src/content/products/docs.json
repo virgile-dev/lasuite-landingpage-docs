@@ -25,7 +25,7 @@
     },
     "hero": {
       "title": "L'outil de prise de notes collaborative des agents de l'État.",
-      "subtitle": "Réunions, projets, procédures : toute l'équipe écrit dans le même document et partage une seule version à jour.",
+      "subtitle": "Réunions, projets, procédures : toute l'équipe écrit au même endroit, et un seul lien remplace les pièces jointes.",
       "alt_banner": "",
       "image": {
         "src": "docs/hero-reunion.png",
@@ -44,7 +44,7 @@
         }
       ],
       "social_proof": {
-        "title": "<strong>50 000 utilisateurs chaque mois</strong>, dans quinze ministères et de nombreuses administrations",
+        "title": "<strong>50 000 agents connectés chaque mois</strong>, dans quinze ministères et de nombreuses administrations (septembre 2026). Plus d'un million de documents créés.",
         "items": [
           {
             "title": "Ministère de l'Éducation nationale et de la jeunesse",
@@ -74,8 +74,8 @@
       }
     },
     "single_version": {
-      "title": "Toute l'équipe sur la même version.",
-      "content": "Un compte rendu envoyé pour relecture revient en plusieurs copies. Il faut les comparer, reporter les corrections, puis retrouver la bonne. Dans Docs, il n'y a qu'un document : chacun y écrit, et son lien mène toujours à la version à jour.",
+      "title": "Le compte rendu part en pièce jointe.\nCinq versions reviennent.",
+      "content": "Il faut comparer les copies, reporter les corrections, puis renvoyer la bonne. Un mois plus tard, un collègue vous la redemande. Dans Docs, le compte rendu reste à sa place : chacun l'ouvre, le corrige et y revient par le même lien.",
       "before": {
         "title": "Par mail",
         "files": [
@@ -89,6 +89,7 @@
       },
       "after": {
         "title": "Avec Docs",
+        "location": ["Espace d'équipe", "Réunions"],
         "document": "Réunion d'équipe du 11 janvier",
         "status": "Modifié à l'instant",
         "people": ["Samira", "Thomas", "Claire", "Julien"],
@@ -98,11 +99,11 @@
       }
     },
     "features": {
-      "title": "Commencez par votre prochaine réunion.",
-      "content": "Pas besoin de tout changer d'un coup : une réunion suffit pour démarrer. L'espace de votre équipe se construit au fil des semaines.",
+      "title": "Vous animez la réunion d'équipe ?\nCommencez par la prochaine.",
+      "content": "Pas besoin de tout changer d'un coup : une réunion suffit pour démarrer.",
       "items": [
         {
-          "type": "",
+          "type": "full",
           "label": "Pendant la réunion",
           "title": "Prenez les notes à plusieurs.",
           "description": "Partez du modèle, partagez le lien, et chacun écrit en direct. L'ordre du jour, les décisions et les actions sont au même endroit.",
@@ -112,35 +113,143 @@
           },
           "image": {
             "src": "docs/reunion.png",
+            "alt": "",
+            "cover": true
+          }
+        },
+        {
+          "type": "",
+          "label": "Si la réunion est sur Visio",
+          "title": "Laissez Visio transcrire.",
+          "description": "La transcription arrive dans un doc. Faites-la vérifier par vos collègues, puis tirez-en le compte rendu.",
+          "image": {
+            "src": "docs/transcription.png",
             "alt": ""
           }
         },
         {
           "type": "",
           "label": "Juste après",
-          "title": "Le compte rendu est déjà écrit.",
-          "description": "Relisez, mentionnez un collègue avec @ pour le prévenir, puis envoyez le lien. Si vous avez transcrit la réunion avec Visio, la transcription arrive aussi dans Docs.",
+          "title": "Envoyez le lien.",
+          "description": "Mentionnez un collègue avec @ pour le prévenir. S'il corrige une erreur, tout le monde voit la correction.",
           "image": {
             "src": "docs/compte-rendu.png",
             "alt": ""
           }
-        },
-        {
-          "type": "full",
-          "label": "Au fil des semaines",
-          "title": "L'espace de votre équipe prend forme.",
-          "description": "Chaque compte rendu devient une page de l'espace d'équipe, à côté des procédures, de la feuille de route et du guide d'arrivée. Un nouveau collègue ouvre un seul lien et sait où chercher.",
-          "link": {
-            "label": "Voir le modèle d'espace d'équipe",
-            "url": "https://docs.numerique.gouv.fr/docs/e7a9f919-ebfa-4045-99bf-df982488011e/"
-          },
-          "image": {
-            "src": "docs/espace-equipe.png",
-            "alt": "",
-            "cover": true
-          }
         }
       ]
+    },
+    "meeting_quote": {
+      "quote": "Retour d'expérience après une réunion d’1h30 sur Visio : transcription immédiatement disponible sur Docs, synthèse de 2 pages générée avec l’Assistant IA, relecture rapide et compte rendu envoyé 20 minutes après la fin. 100 % satisfait !",
+      "author": "Eric Hazane",
+      "role": "Délégué Régional Normandie - ANSSI",
+      "avatar": {
+        "src": "home/testimonials/eric_hazane.png"
+      }
+    },
+    "project_home": {
+      "title": "Fichiers range vos documents. Docs les présente.",
+      "content": "Un dossier contient des textes, des tableurs et des PDF. La page du projet dit à quoi ils servent : l'objectif, qui fait quoi, les dernières réunions et les liens vers les fichiers à ouvrir. Un nouveau collègue commence par là.",
+      "folder": {
+        "label": "Le dossier, dans Fichiers",
+        "name": "Accueil du public",
+        "files": [
+          {
+            "name": "Affiche – Horaires d'accueil",
+            "kind": "text"
+          },
+          {
+            "name": "Bilan d'activité",
+            "kind": "pdf"
+          },
+          {
+            "name": "Budget prévisionnel",
+            "kind": "sheet"
+          },
+          {
+            "name": "Courrier aux usagers",
+            "kind": "text"
+          },
+          {
+            "name": "Planning des permanences",
+            "kind": "sheet"
+          },
+          {
+            "name": "Plan du hall",
+            "kind": "pdf"
+          }
+        ]
+      },
+      "page": {
+        "label": "La page du projet, dans Docs",
+        "icon": "🏠",
+        "name": "Accueil du public",
+        "goal": "Objectif : ouvrir l'accueil à 8 h 30 dès le 1er février.",
+        "sections": [
+          {
+            "title": "Qui fait quoi",
+            "items": [
+              {
+                "name": "Samira",
+                "note": "les permanences"
+              },
+              {
+                "name": "Thomas",
+                "note": "l'affichage"
+              },
+              {
+                "name": "Julien",
+                "note": "le courrier entrant"
+              }
+            ]
+          },
+          {
+            "title": "Dernières réunions",
+            "items": [
+              {
+                "icon": "📝",
+                "name": "Réunion du 11 janvier"
+              },
+              {
+                "icon": "📝",
+                "name": "Réunion du 4 janvier"
+              },
+              {
+                "icon": "📝",
+                "name": "Réunion du 21 décembre"
+              }
+            ]
+          },
+          {
+            "title": "À ouvrir dans Fichiers",
+            "items": [
+              {
+                "kind": "sheet",
+                "name": "Planning des permanences",
+                "note": "qui est à l'accueil, semaine par semaine"
+              },
+              {
+                "kind": "text",
+                "name": "Affiche – Horaires d'accueil",
+                "note": "à imprimer pour le hall"
+              }
+            ]
+          }
+        ]
+      },
+      "links": [
+        {
+          "title": "Voir le modèle d'espace d'équipe",
+          "url": "https://docs.numerique.gouv.fr/docs/e7a9f919-ebfa-4045-99bf-df982488011e/",
+          "type": "primary_brand"
+        },
+        {
+          "title": "Découvrir Fichiers",
+          "url": "/produits/fichiers",
+          "type": "tertiary_brand_bordered"
+        }
+      ],
+      "upcoming": "En préparation : ranger vos docs directement dans vos dossiers Fichiers."
     },
     "templates": {
       "title": "D'autres modèles à dupliquer",
@@ -264,6 +373,12 @@
           "reason": "Rédaction à plusieurs, mise en forme finale ensuite"
         },
         {
+          "document": "Texte négocié entre services",
+          "tool": "Traitement de texte",
+          "docs": false,
+          "reason": "Modifications à accepter ou refuser une par une"
+        },
+        {
           "document": "Rapport mis en page pour publication",
           "tool": "Traitement de texte",
           "docs": false,
@@ -280,68 +395,46 @@
       "link": {
         "title": "Lire le guide « Quand utiliser Docs »",
         "url": "https://docs.numerique.gouv.fr/docs/8e9adc56-9a22-4970-940f-eb3a5d81f25f/"
-      }
-    },
-    "upcoming": {
-      "tag": "Bientôt",
-      "title": "Vos docs, rangés dans Fichiers.",
-      "content": "Fichiers range les documents de votre équipe. Docs sert à les écrire et à les relier. Bientôt, vous retrouverez vos docs dans vos dossiers, à côté de vos tableurs, présentations et PDF.",
-      "image": {
-        "src": "docs/docs-dans-fichiers.png",
-        "alt": "Un dossier de Fichiers où des docs côtoient des tableurs et un PDF"
       },
-      "links": [
-        {
-          "title": "Découvrir Fichiers",
-          "url": "/produits/fichiers",
-          "type": "primary_brand"
-        },
-        {
-          "title": "Feuille de route de Fichiers",
-          "url": "https://docs.numerique.gouv.fr/docs/389a879e-5929-4e72-bbf9-9e9fe9e234a5/",
-          "type": "tertiary_brand_bordered"
-        }
-      ],
-      "next": {
-        "title": "Aussi en préparation dans Docs",
-        "items": [
-          "La recherche dans le contenu des documents",
-          "L'attribution des modifications, pour savoir qui a écrit quoi",
-          "L'import des fichiers .odt"
-        ],
-        "link": {
-          "title": "Feuille de route de Docs",
-          "url": "https://docs.numerique.gouv.fr/docs/406b1ea6-17fb-489b-b06c-b8e95c755306/"
-        }
-      }
+      "upcoming": "En préparation dans Docs : voir qui a modifié quoi, et comparer avec la version précédente."
     },
     "ai": {
-      "title": "Une IA souveraine pour relire et résumer.",
+      "title": "Une IA souveraine qui travaille avec vos docs.",
       "content": "Elle s'appuie sur des modèles Mistral, servis par Albert API : un service opéré par la DINUM et hébergé en SecNumCloud. Vos requêtes ne servent pas à entraîner des modèles.",
       "items": [
         {
-          "type": "",
-          "title": "Dans votre document.",
-          "description": "Sélectionnez un passage : l'IA le reformule, le résume, le corrige ou le traduit.",
+          "type": "full",
+          "title": "Dans le document.",
+          "description": "Sélectionnez un passage pour le reformuler, le résumer, le corriger ou le traduire.",
           "link": {
             "label": "Utiliser l'IA dans Docs",
             "url": "https://docs.numerique.gouv.fr/docs/ae3d212d-1bf6-4d67-a524-b34fba59ca51/"
           },
           "image": {
             "src": "docs/ai.png",
-            "alt": ""
+            "alt": "",
+            "cover": true
           }
         },
         {
           "type": "",
-          "title": "Avec L'Assistant.",
-          "description": "Collez le lien d'un doc dans L'Assistant de LaSuite et posez vos questions sur son contenu.",
+          "title": "De Docs à L'Assistant.",
+          "description": "Collez le lien d'un compte rendu et demandez quelles actions restent à faire.",
           "link": {
             "label": "Utiliser L'Assistant",
             "url": "https://docs.numerique.gouv.fr/docs/04420005-84f1-43d8-8761-0e8148cfc5eb/"
           },
           "image": {
             "src": "docs/assistant.png",
+            "alt": ""
+          }
+        },
+        {
+          "type": "",
+          "title": "De L'Assistant à Docs.",
+          "description": "Ouvrez une réponse dans un doc pour la corriger et la partager.",
+          "image": {
+            "src": "docs/assistant-vers-docs.png",
             "alt": ""
           }
         }
@@ -353,7 +446,7 @@
       "questions": [
         {
           "q": "Quelle est la différence entre Docs et Fichiers ?",
-          "a": "Docs sert à écrire à plusieurs et à relier des pages entre elles. Fichiers sert à stocker et à ranger tous types de documents. C'est pourquoi Docs ne propose pas de dossiers : vos docs pourront bientôt être rangés dans ceux de Fichiers."
+          "a": "Docs sert à écrire à plusieurs et à relier des pages entre elles. Fichiers sert à stocker et à ranger tous types de documents. C'est pourquoi Docs ne propose pas de dossiers : leur rangement dans ceux de Fichiers est en préparation."
         },
         {
           "q": "Docs remplace-t-il mon traitement de texte ?",
@@ -462,7 +555,7 @@
         },
         {
           "title": "Accessibilité partielle",
-          "description": "63 % des critères du RGAA sont respectés, selon l'audit de mai 2026. L'écriture à plusieurs n'est pas encore compatible avec les lecteurs d'écran. <a class=\"underline\" href=\"/legal/docs/declaration-accessibilite\">Lire la déclaration</a>"
+          "description": "63 % des critères du RGAA sont respectés (audit de mai 2026). Les personnes aveugles et malvoyantes qui utilisent un clavier ou une synthèse vocale ne peuvent pas encore lire ni écrire dans Docs. Les travaux sur l'éditeur sont en cours. <a class=\"underline\" href=\"/legal/docs/declaration-accessibilite\">Lire la déclaration</a>"
         }
       ]
     },

@@ -12,7 +12,8 @@ import CTA from '@/components/content-blocks/CTA'
 import SingleVersion from '@/components/content-blocks/SingleVersion'
 import TemplateLinks from '@/components/content-blocks/TemplateLinks'
 import WhenToUse from '@/components/content-blocks/WhenToUse'
-import Upcoming from '@/components/content-blocks/Upcoming'
+import ProjectHome from '@/components/content-blocks/ProjectHome'
+import QuoteHighlight from '@/components/content-blocks/QuoteHighlight'
 import Guarantees from '@/components/content-blocks/Guarantees'
 import { MaintenanceAlert } from '@/components/MaintenanceAlert'
 import {
@@ -49,8 +50,13 @@ export default function DocsPage({ statusBanner }: StatusBannerPageProps) {
       </FadeInSection>
       <FadeInSection>
         <Features productContentFeatures={localized.features}>
-          <TemplateLinks {...localized.templates} />
+          <QuoteHighlight {...localized.meeting_quote} />
         </Features>
+      </FadeInSection>
+      <FadeInSection>
+        <ProjectHome {...localized.project_home}>
+          <TemplateLinks {...localized.templates} />
+        </ProjectHome>
       </FadeInSection>
       <FadeInSection>
         <Testimonials
@@ -60,9 +66,6 @@ export default function DocsPage({ statusBanner }: StatusBannerPageProps) {
       </FadeInSection>
       <FadeInSection>
         <WhenToUse {...localized.when_to_use} />
-      </FadeInSection>
-      <FadeInSection>
-        <Upcoming {...localized.upcoming} />
       </FadeInSection>
       <FadeInSection>
         <Features productContentFeatures={localized.ai} />

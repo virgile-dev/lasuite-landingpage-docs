@@ -15,7 +15,7 @@ export const Features: React.FC<{
     <div className="bg-gray-025">
       <div className="pt-12 md:pt-[120px] md:flex justify-between max-w-container mx-auto w-[100%] px-6 md:px-3 xl:px-0 pb-12">
         <div>
-          <h3 className="text-greyscale-800 md:text-[2.75rem] text-3xl sm:leading-[42px] md:leading-[48px] font-bold pb-4 md:pb-0">
+          <h3 className="text-greyscale-800 whitespace-pre-line md:text-[2.75rem] text-3xl sm:leading-[42px] md:leading-[48px] font-bold pb-4 md:pb-0">
             {productContentFeatures.title}
           </h3>
           {productContentFeatures.content && (
