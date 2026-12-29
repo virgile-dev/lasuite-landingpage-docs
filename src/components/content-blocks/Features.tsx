@@ -2,6 +2,7 @@ import React from 'react'
 import { Button } from '@/components/ui-kit-v2/Button'
 import PlayArrowIcon from '@mui/icons-material/PlayArrow'
 import { CardFeature } from './CardFeature'
+import { QuoteHighlight } from './QuoteHighlight'
 
 export type ProductContent = Record<string, any>
 
@@ -41,6 +42,13 @@ export const Features: React.FC<{
             className={`max-w-container px-3 xl:px-0 auto-cols-max items-stretch place-content-stretch mx-auto w-[100%] grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 ${children ? 'pb-8 md:pb-12' : 'pb-12 md:pb-[120px]'}`}
           >
             {productContentFeatures.items.map((item: any, idx: number) => {
+              if (item.type === 'quote') {
+                return (
+                  <div key={`feat-${idx}`} className="md:col-span-2">
+                    <QuoteHighlight {...item} />
+                  </div>
+                )
+              }
               const isFull = item.type === 'full'
               return (
                 <div

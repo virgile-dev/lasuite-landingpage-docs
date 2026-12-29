@@ -44,7 +44,7 @@
         }
       ],
       "social_proof": {
-        "title": "<strong>50 000 utilisateurs chaque mois</strong>, dans quinze ministères et de nombreuses administrations",
+        "title": "<strong>50 000 agents connectés chaque mois</strong>, dans quinze ministères et de nombreuses administrations (septembre 2026). Plus d'un million de documents créés.",
         "items": [
           {
             "title": "Ministère de l'Éducation nationale et de la jeunesse",
@@ -99,7 +99,7 @@
     },
     "features": {
       "title": "Commencez par votre prochaine réunion.",
-      "content": "Pas besoin de tout changer d'un coup : une réunion suffit pour démarrer. L'espace de votre équipe se construit au fil des semaines.",
+      "content": "Pas besoin de tout changer d'un coup : une réunion suffit pour démarrer. L'espace de votre équipe ou de votre projet se construit au fil des semaines.",
       "items": [
         {
           "type": "",
@@ -126,16 +126,25 @@
           }
         },
         {
+          "type": "quote",
+          "quote": "Retour d'expérience après une réunion d’1h30 sur Visio : transcription immédiatement disponible sur Docs, synthèse de 2 pages générée avec l’Assistant IA, relecture rapide et compte rendu envoyé 20 minutes après la fin. 100 % satisfait !",
+          "author": "Eric Hazane",
+          "role": "Délégué Régional Normandie - ANSSI",
+          "avatar": {
+            "src": "home/testimonials/eric_hazane.png"
+          }
+        },
+        {
           "type": "full",
           "label": "Au fil des semaines",
-          "title": "L'espace de votre équipe prend forme.",
-          "description": "Chaque compte rendu devient une page de l'espace d'équipe, à côté des procédures, de la feuille de route et du guide d'arrivée. Un nouveau collègue ouvre un seul lien et sait où chercher.",
+          "title": "L'espace de projet prend forme.",
+          "description": "Chaque compte rendu devient une page de l'espace de projet, à côté du cadrage, du calendrier et des décisions. Un nouveau collègue ouvre un seul lien et sait où chercher.",
           "link": {
-            "label": "Voir le modèle d'espace d'équipe",
-            "url": "https://docs.numerique.gouv.fr/docs/e7a9f919-ebfa-4045-99bf-df982488011e/"
+            "label": "Voir le modèle de pilotage",
+            "url": "https://docs.numerique.gouv.fr/docs/4cf9335c-a90b-483c-98a1-5c5a7c0da559/"
           },
           "image": {
-            "src": "docs/espace-equipe.png",
+            "src": "docs/espace-projet.png",
             "alt": "",
             "cover": true
           }
@@ -146,10 +155,10 @@
       "title": "D'autres modèles à dupliquer",
       "items": [
         {
-          "icon": "📊",
-          "title": "Comité de pilotage",
-          "description": "Le calendrier, les séances et le registre des décisions",
-          "url": "https://docs.numerique.gouv.fr/docs/4cf9335c-a90b-483c-98a1-5c5a7c0da559/"
+          "icon": "🏠",
+          "title": "Espace d'équipe",
+          "description": "Les réunions, les procédures et qui fait quoi",
+          "url": "https://docs.numerique.gouv.fr/docs/e7a9f919-ebfa-4045-99bf-df982488011e/"
         },
         {
           "icon": "⚖️",
@@ -252,6 +261,12 @@
           "reason": "Partagé par lien, corrigé au fil de l'eau"
         },
         {
+          "document": "Espace de projet",
+          "tool": "Docs",
+          "docs": true,
+          "reason": "Cadrage, réunions et décisions au même endroit"
+        },
+        {
           "document": "Wiki d'équipe, procédures",
           "tool": "Docs",
           "docs": true,
@@ -285,7 +300,7 @@
     "upcoming": {
       "tag": "Bientôt",
       "title": "Vos docs, rangés dans Fichiers.",
-      "content": "Fichiers range les documents de votre équipe. Docs sert à les écrire et à les relier. Bientôt, vous retrouverez vos docs dans vos dossiers, à côté de vos tableurs, présentations et PDF.",
+      "content": "Fichiers range les documents de votre équipe et de vos projets. Docs sert à les écrire et à les relier. Bientôt, vous retrouverez vos docs dans vos dossiers, à côté de vos tableurs, présentations et PDF.",
       "image": {
         "src": "docs/docs-dans-fichiers.png",
         "alt": "Un dossier de Fichiers où des docs côtoient des tableurs et un PDF"
@@ -316,7 +331,7 @@
       }
     },
     "ai": {
-      "title": "Une IA souveraine pour relire et résumer.",
+      "title": "Une IA souveraine qui travaille avec vos docs.",
       "content": "Elle s'appuie sur des modèles Mistral, servis par Albert API : un service opéré par la DINUM et hébergé en SecNumCloud. Vos requêtes ne servent pas à entraîner des modèles.",
       "items": [
         {
@@ -334,14 +349,32 @@
         },
         {
           "type": "",
-          "title": "Avec L'Assistant.",
-          "description": "Collez le lien d'un doc dans L'Assistant de LaSuite et posez vos questions sur son contenu.",
+          "title": "De la transcription au compte rendu.",
+          "description": "Vos transcriptions de Visio et de Transcripts s'ouvrent dans Docs. Partagez-les, déplacez-les dans un espace d'équipe ou de projet, et demandez à l'IA d'en faire un compte rendu.",
+          "image": {
+            "src": "docs/transcription-ia.png",
+            "alt": ""
+          }
+        },
+        {
+          "type": "",
+          "title": "De Docs à L'Assistant.",
+          "description": "Collez le lien d'un compte rendu et demandez quelles actions restent à faire.",
           "link": {
             "label": "Utiliser L'Assistant",
             "url": "https://docs.numerique.gouv.fr/docs/04420005-84f1-43d8-8761-0e8148cfc5eb/"
           },
           "image": {
             "src": "docs/assistant.png",
+            "alt": ""
+          }
+        },
+        {
+          "type": "",
+          "title": "De L'Assistant à Docs.",
+          "description": "Ouvrez une réponse dans un doc pour la corriger et la partager.",
+          "image": {
+            "src": "docs/assistant-vers-docs.png",
             "alt": ""
           }
         }
