@@ -25,7 +25,7 @@
     },
     "hero": {
       "title": "L'outil de prise de notes collaborative des agents de l'État.",
-      "subtitle": "En réunion, toute l'équipe écrit en même temps dans le même document.",
+      "subtitle": "Écrivez à plusieurs en direct, sans jamais chercher la bonne version. Pour vos réunions, vos projets et votre documentation.",
       "alt_banner": "",
       "image": {
         "src": "docs/hero-reunion.png",
