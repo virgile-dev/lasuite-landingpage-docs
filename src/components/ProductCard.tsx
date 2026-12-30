@@ -1,7 +1,6 @@
 import Image from 'next/image'
 import { Button } from '@/components/ui-kit-v2/Button'
 import { LASUITE_PRODUCTS } from '@/utils/products'
-import { useTranslations } from '@/locales/useTranslations'
 
 type ProductCardProps = {
   name: string
@@ -16,7 +15,6 @@ export const ProductCard = ({
   locale = 'fr',
   background = 'default',
 }: ProductCardProps) => {
-  const t = useTranslations()
   const product = LASUITE_PRODUCTS[name]
   const logoText = (product as any)?.logoText
 
@@ -72,7 +70,6 @@ export const ProductCard = ({
                   : undefined
               }
               variant="tertiary_bordered"
-              aria-label={`${content?.button} - ${t('common.new_window')}`}
             >
               {content?.button}
             </Button>
