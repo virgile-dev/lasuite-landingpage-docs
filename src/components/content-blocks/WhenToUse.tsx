@@ -67,57 +67,60 @@ export const WhenToUse: React.FC<WhenToUseData> = ({
             aria-hidden="true"
           />
         </summary>
-        <table className="w-full border-collapse border-t border-gray-100 text-left">
-          <caption className="sr-only">{title}</caption>
-          <thead className="bg-gray-025 text-sm text-gray-600">
-            <tr>
-              <th scope="col" className="font-medium px-4 md:px-6 py-3">
-                {table.document}
-              </th>
-              <th scope="col" className="font-medium px-4 md:px-6 py-3">
-                {table.tool}
-              </th>
-              <th
-                scope="col"
-                className="hidden md:table-cell font-medium px-6 py-3"
-              >
-                {table.reason}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr
-                key={row.document}
-                className="border-t border-gray-100 align-top md:align-middle"
-              >
-                <th
-                  scope="row"
-                  className="px-4 md:px-6 py-4 text-base font-medium text-gray-850"
-                >
-                  {row.document}
-                  <span className="md:hidden block mt-1 text-sm font-normal text-gray-550">
-                    {row.reason}
-                  </span>
+        {/* lets people scroll to the last column when they enlarge the text */}
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse border-t border-gray-100 text-left">
+            <caption className="sr-only">{title}</caption>
+            <thead className="bg-gray-025 text-sm text-gray-600">
+              <tr>
+                <th scope="col" className="font-medium px-4 md:px-6 py-3">
+                  {table.document}
                 </th>
-                <td className="px-4 md:px-6 py-4">
-                  <span
-                    className={`inline-block rounded px-2.5 py-1 text-sm font-medium ${
-                      row.answer === 'word'
-                        ? 'bg-gray-050 text-gray-650'
-                        : 'bg-brand-050 text-brand-650'
-                    }`}
-                  >
-                    {tools[row.answer]}
-                  </span>
-                </td>
-                <td className="hidden md:table-cell px-6 py-4 text-base text-gray-550">
-                  {row.reason}
-                </td>
+                <th scope="col" className="font-medium px-4 md:px-6 py-3">
+                  {table.tool}
+                </th>
+                <th
+                  scope="col"
+                  className="hidden md:table-cell font-medium px-6 py-3"
+                >
+                  {table.reason}
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr
+                  key={row.document}
+                  className="border-t border-gray-100 align-top md:align-middle"
+                >
+                  <th
+                    scope="row"
+                    className="px-4 md:px-6 py-4 text-base font-medium text-gray-850"
+                  >
+                    {row.document}
+                    <span className="md:hidden block mt-1 text-sm font-normal text-gray-550">
+                      {row.reason}
+                    </span>
+                  </th>
+                  <td className="px-4 md:px-6 py-4">
+                    <span
+                      className={`inline-block rounded px-2.5 py-1 text-sm font-medium ${
+                        row.answer === 'word'
+                          ? 'bg-gray-050 text-gray-650'
+                          : 'bg-brand-050 text-brand-650'
+                      }`}
+                    >
+                      {tools[row.answer]}
+                    </span>
+                  </td>
+                  <td className="hidden md:table-cell px-6 py-4 text-base text-gray-550">
+                    {row.reason}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </details>
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mt-6">
         {footnote && <p className="text-gray-550 text-base">{footnote}</p>}

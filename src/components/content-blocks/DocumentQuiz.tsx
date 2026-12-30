@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useId, useRef, useState } from 'react'
 import Image from 'next/image'
 import ArticleOutlinedIcon from '@mui/icons-material/ArticleOutlined'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle'
@@ -23,13 +23,21 @@ export type QuizLabels = {
   hint: string
   /** {left} and {right} are replaced by the keys */
   keyboardHint: string
+  /** the keys as screen readers should read them */
+  keyNames: { left: string; right: string }
   choose: string
   yourAnswer: string
+  /** reads the tick */
+  rightAnswer: string
   right: string
   wrong: Record<Tool, string>
   both: string
   next: string
   finish: string
+  /** stops the countdown to the next document */
+  stopAuto: string
+  /** read before the score */
+  scoreLabel: string
   /** {score} and {total} are replaced */
   score: string
   perfect: string
@@ -64,6 +72,27 @@ const usesArrows =
 /** elements that already do something with the enter key */
 const usesEnter = `a, summary, button:not([aria-disabled="true"]), ${usesArrows}`
 
+/**
+ * Is this what has the focus when no control has it? A click in the page gives
+ * it to <main tabindex="-1">.
+ */
+const isPage = (element: Element | null) =>
+  element === document.body || element?.tagName === 'MAIN'
+
+/**
+ * Screen readers can press a button without a pointer: it then has no size, or
+ * a default one, and no pressure. The pressure is not enough, as Safari always
+ * gives 0 (https://bugs.webkit.org/show_bug.cgi?id=206216). Same idea as
+ * isVirtualPointerEvent in React Aria.
+ */
+const isVirtualPointer = (event: React.PointerEvent) =>
+  event.pressure === 0 &&
+  ((event.width === 0 && event.height === 0) ||
+    (event.width === 1 &&
+      event.height === 1 &&
+      event.detail === 0 &&
+      event.pointerType === 'mouse'))
+
 const isRight = (question: QuizQuestion, choice: Tool) =>
   question.answer === 'both' || question.answer === choice
 
@@ -83,6 +112,8 @@ const ToolButton: React.FC<{
   aimed: boolean
   choose: string
   yourAnswer: string
+  rightAnswer: string
+  buttonRef?: React.Ref<HTMLButtonElement>
   className?: string
   onChoose: (tool: Tool, event: React.MouseEvent) => void
 }> = ({
@@ -94,10 +125,13 @@ const ToolButton: React.FC<{
   aimed,
   choose,
   yourAnswer,
+  rightAnswer,
+  buttonRef,
   className = '',
   onChoose,
 }) => (
   <button
+    ref={buttonRef}
     type="button"
     // stays focusable once answered, so that keyboard users keep their place
     aria-disabled={answered}
@@ -128,6 +162,7 @@ const ToolButton: React.FC<{
           <CheckCircleIcon className="text-brand-550" aria-hidden="true" />
         )}
         {chosen && yourAnswer}
+        {expected && <span className="sr-only">{rightAnswer}</span>}
       </span>
     ) : (
       // looks like a button to show what the whole block does
@@ -135,7 +170,7 @@ const ToolButton: React.FC<{
         className={`mt-auto flex h-10 items-center rounded px-4 text-base font-medium transition-colors duration-300 ${
           aimed
             ? 'bg-brand-550 text-brand-050'
-            : 'bg-brand-100 text-brand-550 group-hover:bg-brand-150'
+            : 'bg-brand-100 text-brand-650 group-hover:bg-brand-150'
         }`}
       >
         {choose}
@@ -144,8 +179,14 @@ const ToolButton: React.FC<{
   </button>
 )
 
-const HintWithKeys: React.FC<{ text: string }> = ({ text }) => {
-  const keys: Record<string, string> = { '{left}': '←', '{right}': '→' }
+const HintWithKeys: React.FC<{
+  text: string
+  keyNames: QuizLabels['keyNames']
+}> = ({ text, keyNames }) => {
+  const keys: Record<string, { symbol: string; name: string }> = {
+    '{left}': { symbol: '←', name: keyNames.left },
+    '{right}': { symbol: '→', name: keyNames.right },
+  }
   return (
     <>
       {text.split(/({\w+})/).map((part, index) =>
@@ -154,7 +195,8 @@ const HintWithKeys: React.FC<{ text: string }> = ({ text }) => {
             key={index}
             className="inline-block min-w-[28px] rounded border border-gray-200 border-b-2 bg-white px-1.5 py-0.5 text-center font-sans text-sm font-medium text-gray-700"
           >
-            {keys[part]}
+            <span aria-hidden="true">{keys[part].symbol}</span>
+            <span className="sr-only">{keys[part].name}</span>
           </kbd>
         ) : (
           part
@@ -176,13 +218,20 @@ export const DocumentQuiz: React.FC<DocumentQuizProps> = ({
   const [answers, setAnswers] = useState<Tool[]>([])
   const [current, setCurrent] = useState(0)
   const [autoAdvance, setAutoAdvance] = useState(false)
+  /** once stopped, the countdown stays off, even after a restart */
+  const [isAutoStopped, setIsAutoStopped] = useState(false)
   const [isOnScreen, setIsOnScreen] = useState(false)
   /** how far the sheet has been swiped, in pixels */
   const [swipe, setSwipe] = useState<number | null>(null)
   const swipeOrigin = useRef<{ x: number; time: number } | null>(null)
   const rootRef = useRef<HTMLDivElement>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
+  const headingId = useId()
+  const chosenRef = useRef<HTMLButtonElement>(null)
+  const actionsRef = useRef<HTMLDivElement>(null)
   const hasMoved = useRef(false)
+  /** was a tool pressed with a mouse, a finger or a pen for this document? */
+  const isRealPress = useRef(false)
 
   // the keys and the countdown only work while the quiz is what people look at
   useEffect(() => {
@@ -199,7 +248,7 @@ export const DocumentQuiz: React.FC<DocumentQuizProps> = ({
   useEffect(() => {
     if (!hasMoved.current) return
     const focused = document.activeElement
-    if (focused === document.body || rootRef.current?.contains(focused)) {
+    if (isPage(focused) || rootRef.current?.contains(focused)) {
       headingRef.current?.focus({ preventScroll: true })
     }
     // only scrolls when the heading is off screen, on small devices
@@ -208,6 +257,7 @@ export const DocumentQuiz: React.FC<DocumentQuizProps> = ({
 
   const goTo = (index: number) => {
     hasMoved.current = true
+    isRealPress.current = false
     setCurrent(index)
   }
 
@@ -224,6 +274,14 @@ export const DocumentQuiz: React.FC<DocumentQuizProps> = ({
     (q, index) => answers[index] && isRight(q, answers[index])
   ).length
 
+  // the document disappears once sorted, and the focus with it if it is on the
+  // title: give it to the chosen tool, which stays and does not stop the countdown
+  useEffect(() => {
+    if (answered && document.activeElement === headingRef.current) {
+      chosenRef.current?.focus({ preventScroll: true })
+    }
+  }, [answered])
+
   const endSwipe = () => {
     swipeOrigin.current = null
     setSwipe(null)
@@ -236,6 +294,14 @@ export const DocumentQuiz: React.FC<DocumentQuizProps> = ({
   }
 
   const next = () => goTo(current + 1)
+
+  const isCountingDown = autoAdvance && !isAutoStopped
+
+  const stopAuto = () => {
+    // this button is about to disappear: leave the focus on the next one
+    actionsRef.current?.querySelector('button')?.focus({ preventScroll: true })
+    setIsAutoStopped(true)
+  }
 
   const getSwipe = (event: React.PointerEvent) => {
     if (!swipeOrigin.current) return null
@@ -260,6 +326,11 @@ export const DocumentQuiz: React.FC<DocumentQuizProps> = ({
       const isFlick = length >= flickDistance && length / time >= flickSpeed
       endSwipe()
       if (length >= swipeDistance || isFlick) {
+        // same as after an arrow key, but the focus ring of the tool would be
+        // noise here: nobody is using a keyboard
+        if (document.activeElement === headingRef.current) {
+          rootRef.current?.focus({ preventScroll: true })
+        }
         choose(distance < 0 ? 'docs' : 'word', true)
       }
     },
@@ -308,7 +379,8 @@ export const DocumentQuiz: React.FC<DocumentQuizProps> = ({
   return (
     <div
       ref={rootRef}
-      className="rounded-lg border border-gray-100 bg-gray-025 px-4 py-6 md:p-10 overflow-hidden"
+      tabIndex={-1}
+      className="rounded-lg border border-gray-100 bg-gray-025 px-4 py-6 md:p-10 overflow-hidden focus:outline-none"
     >
       {question ? (
         <>
@@ -396,6 +468,7 @@ export const DocumentQuiz: React.FC<DocumentQuizProps> = ({
               >
                 <h5
                   ref={headingRef}
+                  id={headingId}
                   tabIndex={-1}
                   className="scroll-mt-40 text-xl font-bold text-gray-850 text-balance focus:outline-none"
                 >
@@ -414,60 +487,95 @@ export const DocumentQuiz: React.FC<DocumentQuizProps> = ({
                 </div>
               </div>
             </div>
-            {allTools.map((tool) => (
-              <ToolButton
-                key={tool}
-                tool={tool}
-                name={tools[tool]}
-                answered={answered}
-                expected={
-                  question.answer === tool || question.answer === 'both'
-                }
-                chosen={choice === tool}
-                aimed={aimed === tool}
-                choose={labels.choose}
-                yourAnswer={labels.yourAnswer}
-                className={tool === 'docs' ? 'md:order-1' : 'md:order-3'}
-                // a click without a pointer comes from the keyboard or a screen
-                // reader: these visitors move on when they are ready
-                onChoose={(value, event) => choose(value, event.detail > 0)}
-              />
-            ))}
+            {/* says which document the buttons are about; not a box, so that
+                they stay in the grid */}
+            <div
+              role="group"
+              aria-labelledby={headingId}
+              className="contents"
+              onPointerDown={(event) => {
+                isRealPress.current = !isVirtualPointer(event)
+              }}
+            >
+              {allTools.map((tool) => (
+                <ToolButton
+                  key={tool}
+                  tool={tool}
+                  name={tools[tool]}
+                  answered={answered}
+                  expected={
+                    question.answer === tool || question.answer === 'both'
+                  }
+                  chosen={choice === tool}
+                  aimed={aimed === tool}
+                  choose={labels.choose}
+                  yourAnswer={labels.yourAnswer}
+                  rightAnswer={labels.rightAnswer}
+                  buttonRef={choice === tool ? chosenRef : undefined}
+                  className={tool === 'docs' ? 'md:order-1' : 'md:order-3'}
+                  // a click without a pointer comes from the keyboard or a screen
+                  // reader: these visitors move on when they are ready
+                  onChoose={(value, event) =>
+                    choose(value, event.detail > 0 && isRealPress.current)
+                  }
+                />
+              ))}
+            </div>
           </div>
 
           {/* fixed height: the page must not jump when the button shows */}
-          <div className="group flex items-center justify-center mt-6 md:mt-10 min-h-[96px] md:min-h-[64px] lg:min-h-[40px]">
+          <div
+            ref={actionsRef}
+            className="group flex flex-col md:flex-row items-center justify-center gap-2 mt-6 md:mt-10 min-h-[96px] md:min-h-[64px] lg:min-h-[40px]"
+          >
             {answered ? (
-              <Button
-                onClick={next}
-                className="relative shrink-0 overflow-hidden"
-                icon={
-                  <KeyboardReturnIcon
-                    fontSize="small"
-                    className="[@media(pointer:coarse)]:!hidden"
-                  />
-                }
-                iconPosition="right"
-              >
-                {current === total - 1 ? labels.finish : labels.next}
-                {autoAdvance && (
-                  // this animation is the timer: it stops while people read
-                  // with the pointer on the button, or look elsewhere
-                  <span
-                    className="quiz-countdown absolute bottom-0 inset-x-0 h-1 bg-brand-200 group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]"
-                    style={
-                      isOnScreen ? undefined : { animationPlayState: 'paused' }
-                    }
-                    onAnimationEnd={next}
-                    aria-hidden="true"
-                  />
+              <>
+                <Button
+                  onClick={next}
+                  className="relative shrink-0 overflow-hidden"
+                  icon={
+                    <KeyboardReturnIcon
+                      fontSize="small"
+                      className="[@media(pointer:coarse)]:!hidden"
+                    />
+                  }
+                  iconPosition="right"
+                >
+                  {current === total - 1 ? labels.finish : labels.next}
+                  {isCountingDown && (
+                    // this animation is the timer: it stops while people read
+                    // with the pointer on the button, or look elsewhere
+                    <span
+                      className="quiz-countdown absolute bottom-0 inset-x-0 h-1 bg-brand-200 group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]"
+                      style={
+                        isOnScreen
+                          ? undefined
+                          : { animationPlayState: 'paused' }
+                      }
+                      onAnimationEnd={next}
+                      aria-hidden="true"
+                    />
+                  )}
+                </Button>
+                {isCountingDown && (
+                  <Button
+                    variant="tertiary_brand"
+                    onClick={stopAuto}
+                    // without motion there is no countdown to stop
+                    className="!h-auto min-h-[40px] !text-center motion-reduce:hidden"
+                  >
+                    {labels.stopAuto}
+                  </Button>
                 )}
-              </Button>
+              </>
             ) : (
               <p className="text-center text-base leading-8 text-gray-600 text-balance">
                 {labels.hint}{' '}
                 <span className="[@media(pointer:coarse)]:hidden">
-                  <HintWithKeys text={labels.keyboardHint} />
+                  <HintWithKeys
+                    text={labels.keyboardHint}
+                    keyNames={labels.keyNames}
+                  />
                 </span>
               </p>
             )}
@@ -480,6 +588,7 @@ export const DocumentQuiz: React.FC<DocumentQuizProps> = ({
             tabIndex={-1}
             className="scroll-mt-24 text-3xl md:text-[2.75rem] md:leading-[48px] font-bold text-gray-850 focus:outline-none"
           >
+            <span className="sr-only">{labels.scoreLabel} </span>
             {fill(score === total ? labels.perfect : labels.score, {
               score,
               total,

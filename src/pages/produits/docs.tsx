@@ -47,12 +47,12 @@ export default function DocsPage({ statusBanner }: StatusBannerPageProps) {
       <FadeInSection>
         <SingleVersion {...localized.single_version} />
       </FadeInSection>
-      <FadeInSection>
+      <FadeInSection threshold={0}>
         <Features productContentFeatures={localized.features}>
           <TemplateLinks {...localized.templates} />
         </Features>
       </FadeInSection>
-      <FadeInSection>
+      <FadeInSection threshold={0}>
         <Features productContentFeatures={localized.ai} background="brand" />
       </FadeInSection>
       <FadeInSection>

@@ -286,8 +286,13 @@
         "prompt": "Choisissez l'outil le plus adapté à ce document.",
         "hint": "Faites glisser le document à gauche pour Docs, à droite pour le traitement de texte.",
         "keyboardHint": "Au clavier : {left} ou {right}.",
+        "keyNames": {
+          "left": "flèche gauche",
+          "right": "flèche droite"
+        },
         "choose": "Choisir",
         "yourAnswer": "Votre réponse",
+        "rightAnswer": "Bonne réponse",
         "right": "Bien vu.",
         "wrong": {
           "docs": "Plutôt Docs.",
@@ -296,6 +301,8 @@
         "both": "Les deux, en fait.",
         "next": "Document suivant",
         "finish": "Voir mon score",
+        "stopAuto": "Arrêter le passage automatique",
+        "scoreLabel": "Votre score :",
         "score": "{score} sur {total}",
         "perfect": "{score} sur {total}, sans faute.",
         "summary": "Dans le doute, commencez dans Docs : vous pourrez toujours exporter votre document vers un traitement de texte.",
@@ -415,39 +422,39 @@
       "questions": [
         {
           "q": "Quelle est la différence entre Docs et Fichiers ?",
-          "a": "Docs sert à écrire à plusieurs et à relier des pages entre elles, pour une documentation d'équipe ou un wiki projet. Fichiers sert à stocker et à ranger tous types de documents. C'est pourquoi Docs ne propose pas de dossiers : vos docs pourront bientôt être rangés dans ceux de Fichiers."
+          "a": "<p>Docs sert à écrire à plusieurs et à relier des pages entre elles, pour une documentation d'équipe ou un wiki projet. Fichiers sert à stocker et à ranger tous types de documents. C'est pourquoi Docs ne propose pas de dossiers : vos docs pourront bientôt être rangés dans ceux de Fichiers.</p>"
         },
         {
           "q": "Docs remplace-t-il mon traitement de texte ?",
-          "a": "Non. Docs convient aux documents qui évoluent et s'écrivent à plusieurs. Gardez votre traitement de texte pour une mise en page avancée, un document à signer ou une relecture avec suivi des modifications, que Docs ne propose pas encore."
+          "a": "<p>Non. Docs convient aux documents qui évoluent et s'écrivent à plusieurs. Gardez votre traitement de texte pour une mise en page avancée, un document à signer ou une relecture avec suivi des modifications, que Docs ne propose pas encore.</p>"
         },
         {
           "q": "Puis-je partager un document avec des personnes externes ?",
-          "a": "Oui. Pour un accès restreint, seules les personnes pouvant utiliser ProConnect peuvent collaborer avec vous. Vous pouvez aussi utiliser la fonction de partage de lien pour collaborer avec des utilisateurs non authentifiés."
+          "a": "<p>Oui. Pour un accès restreint, seules les personnes pouvant utiliser ProConnect peuvent collaborer avec vous. Vous pouvez aussi utiliser la fonction de partage de lien pour collaborer avec des utilisateurs non authentifiés.</p>"
         },
         {
           "q": "Puis-je revenir à une version précédente ?",
-          "a": "Oui. Docs conserve les versions successives d'un document. Ses administrateurs et propriétaires peuvent les consulter et les restaurer."
+          "a": "<p>Oui. Docs conserve les versions successives d'un document. Ses administrateurs et propriétaires peuvent les consulter et les restaurer.</p>"
         },
         {
           "q": "Puis-je verrouiller un document ?",
-          "a": "Pas directement, mais vous pouvez retirer les droits d'édition aux personnes concernées. Toute personne qui a ces droits peut modifier le document."
+          "a": "<p>Pas directement, mais vous pouvez retirer les droits d'édition aux personnes concernées. Toute personne qui a ces droits peut modifier le document.</p>"
         },
         {
           "q": "Puis-je exporter mes docs ?",
-          "a": "Oui, en PDF, .docx, .odt, HTML ou Markdown."
+          "a": "<p>Oui, en PDF, .docx, .odt, HTML ou Markdown.</p>"
         },
         {
           "q": "Quel niveau de sécurité puis-je attendre ?",
-          "a": "Docs a bénéficié d'une homologation de sécurité approfondie (bug bounty, audits externes de l'infrastructure et du code, etc.) par le RSSI de la DINUM. Docs est hébergé chez Outscale, en SecNumCloud, et opéré par les équipes de la DINUM. Docs n'est pas adapté aux documents « Diffusion Restreinte » ni aux données de santé."
+          "a": "<p>Docs a bénéficié d'une homologation de sécurité approfondie (bug bounty, audits externes de l'infrastructure et du code, etc.) par le RSSI de la DINUM. Docs est hébergé chez Outscale, en SecNumCloud, et opéré par les équipes de la DINUM. Docs n'est pas adapté aux documents « Diffusion Restreinte » ni aux données de santé.</p>"
         },
         {
           "q": "Docs va-t-il durer dans le temps ?",
-          "a": "Docs est opéré par la DINUM à partir de briques open-source et constitue un élément central de la feuille de route numérique de l’État en matière de souveraineté. Au-delà de cette dimension stratégique, sa résilience et sa pérennité tiennent à son indépendance vis-à-vis de contrats externes, à la contribution de plusieurs administrations, ainsi qu’à son usage interministériel, que ce soit sur l’instance de la DINUM ou sur des instances dédiées."
+          "a": "<p>Docs est opéré par la DINUM à partir de briques open-source et constitue un élément central de la feuille de route numérique de l’État en matière de souveraineté. Au-delà de cette dimension stratégique, sa résilience et sa pérennité tiennent à son indépendance vis-à-vis de contrats externes, à la contribution de plusieurs administrations, ainsi qu’à son usage interministériel, que ce soit sur l’instance de la DINUM ou sur des instances dédiées.</p>"
         },
         {
           "q": "Où puis-je consulter les informations légales (accessibilité, données personnelles etc.) concernant LaSuite Docs ?",
-          "a": "Voici la liste des pages que vous pouvez consulter :<br>- <a href=\"/legal/docs/donnees-personnelles-cookies\">Données personnelles et cookies</a><br>- <a href=\"/legal/docs/modalite-utilisation\">Modalité d'utilisation</a><br>- <a href=\"/legal/docs/declaration-accessibilite\">Déclaration d'accessibilité</a><br>- <a href=\"/legal/docs\">Mentions légales</a>"
+          "a": "<p>Voici la liste des pages que vous pouvez consulter :</p><ul class=\"list-disc pl-5\"><li><a href=\"/legal/docs/donnees-personnelles-cookies\">Données personnelles et cookies</a></li><li><a href=\"/legal/docs/modalite-utilisation\">Modalité d'utilisation</a></li><li><a href=\"/legal/docs/declaration-accessibilite\">Déclaration d'accessibilité</a></li><li><a href=\"/legal/docs\">Mentions légales</a></li></ul>"
         }
       ],
       "links": [
