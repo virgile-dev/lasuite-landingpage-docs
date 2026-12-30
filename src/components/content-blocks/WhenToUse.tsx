@@ -1,34 +1,49 @@
 import React from 'react'
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown'
 import { Button } from '@/components/ui-kit-v2/Button'
+import {
+  DocumentQuiz,
+  type Answer,
+  type QuizLabels,
+  type QuizQuestion,
+} from '@/components/content-blocks/DocumentQuiz'
 
 type WhenToUseData = {
   title?: string
   content?: string
-  headers?: { document: string; tool: string; reason: string }
-  rows?: {
-    document: string
-    tool: string
-    /** true when the document belongs in the product */
-    docs: boolean
-    reason: string
-  }[]
+  tools?: Record<Answer, string>
+  /** in the order of the quiz; without a situation, only shown in the table */
+  documents?: (Omit<QuizQuestion, 'situation'> & { situation?: string })[]
+  quiz?: QuizLabels
+  table?: { title: string; document: string; tool: string; reason: string }
   footnote?: string
   link?: { title: string; url: string }
 }
 
+const tableOrder: Answer[] = ['docs', 'both', 'word']
+
 /**
- * Table that tells which tool fits which document.
- * On small screens the reason moves under the document name.
+ * Tells which tool fits which document: a short quiz, then all the answers in
+ * a table for those who would rather read.
  */
 export const WhenToUse: React.FC<WhenToUseData> = ({
   title,
   content,
-  headers,
-  rows,
+  tools,
+  documents,
+  quiz,
+  table,
   footnote,
   link,
 }) => {
-  if (!headers || !rows || rows.length === 0) return null
+  if (!tools || !documents || !quiz || !table) return null
+
+  const questions = documents.filter((doc): doc is QuizQuestion =>
+    Boolean(doc.situation)
+  )
+  const rows = tableOrder.flatMap((answer) =>
+    documents.filter((doc) => doc.answer === answer)
+  )
 
   return (
     <div className="max-w-container mx-auto w-[100%] px-6 md:px-3 xl:px-0 pb-12 md:pb-[120px]">
@@ -42,22 +57,31 @@ export const WhenToUse: React.FC<WhenToUseData> = ({
           {content}
         </p>
       )}
-      <div className="rounded-lg border border-gray-100 overflow-hidden">
-        <table className="w-full border-collapse text-left">
+      <DocumentQuiz questions={questions} tools={tools} labels={quiz} />
+      <details className="group mt-4 rounded-lg border border-gray-100 overflow-hidden">
+        <summary className="flex items-center justify-between gap-4 px-4 md:px-6 py-3 cursor-pointer list-none [&::-webkit-details-marker]:hidden text-base font-medium text-gray-600 hover:bg-gray-025 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-550 focus-visible:ring-inset">
+          {table.title}
+          <KeyboardArrowDownIcon
+            fontSize="small"
+            className="shrink-0 text-gray-550 transition-transform group-open:rotate-180"
+            aria-hidden="true"
+          />
+        </summary>
+        <table className="w-full border-collapse border-t border-gray-100 text-left">
           <caption className="sr-only">{title}</caption>
           <thead className="bg-gray-025 text-sm text-gray-600">
             <tr>
               <th scope="col" className="font-medium px-4 md:px-6 py-3">
-                {headers.document}
+                {table.document}
               </th>
               <th scope="col" className="font-medium px-4 md:px-6 py-3">
-                {headers.tool}
+                {table.tool}
               </th>
               <th
                 scope="col"
                 className="hidden md:table-cell font-medium px-6 py-3"
               >
-                {headers.reason}
+                {table.reason}
               </th>
             </tr>
           </thead>
@@ -79,12 +103,12 @@ export const WhenToUse: React.FC<WhenToUseData> = ({
                 <td className="px-4 md:px-6 py-4">
                   <span
                     className={`inline-block rounded px-2.5 py-1 text-sm font-medium ${
-                      row.docs
-                        ? 'bg-brand-050 text-brand-650'
-                        : 'bg-gray-050 text-gray-650'
+                      row.answer === 'word'
+                        ? 'bg-gray-050 text-gray-650'
+                        : 'bg-brand-050 text-brand-650'
                     }`}
                   >
-                    {row.tool}
+                    {tools[row.answer]}
                   </span>
                 </td>
                 <td className="hidden md:table-cell px-6 py-4 text-base text-gray-550">
@@ -94,7 +118,7 @@ export const WhenToUse: React.FC<WhenToUseData> = ({
             ))}
           </tbody>
         </table>
-      </div>
+      </details>
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mt-6">
         {footnote && <p className="text-gray-550 text-base">{footnote}</p>}
         {link && (

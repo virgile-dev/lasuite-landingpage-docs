@@ -251,6 +251,22 @@
   .fade-in-down {
     animation: fadeInDown 0.3s ease-out;
   }
+
+  @keyframes quizCountdown {
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  .quiz-countdown {
+    animation: quizCountdown 5s linear forwards;
+  }
+}
+
+/* without motion there is no countdown: people move on with the button */
+.quiz-countdown {
+  transform: scaleX(0);
+  transform-origin: left;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -232,56 +232,85 @@
     ],
     "when_to_use": {
       "title": "Docs ou traitement de texte ?",
-      "content": "Docs est fait pour les documents que l'on écrit à plusieurs et que l'on met à jour. Quand la mise en page ou la signature compte autant que le texte, gardez votre traitement de texte.",
-      "headers": {
+      "content": "Docs est fait pour les documents écrits à plusieurs et souvent mis à jour. Pour une mise en page avancée ou une signature, gardez votre traitement de texte. À vous de trier.",
+      "tools": {
+        "docs": "Docs",
+        "word": "Traitement de texte",
+        "both": "Docs, puis export"
+      },
+      "documents": [
+        {
+          "document": "Notes de réunion",
+          "situation": "Vous êtes quatre à les prendre.",
+          "answer": "docs",
+          "reason": "Chacun écrit en direct, et personne ne recopie les notes des autres."
+        },
+        {
+          "document": "Courrier officiel, arrêté",
+          "situation": "Il part à la signature.",
+          "answer": "word",
+          "reason": "Il suit un modèle à en-tête, et c'est la version signée qui fait foi."
+        },
+        {
+          "document": "Wiki projet",
+          "situation": "Trois directions y suivent les décisions.",
+          "answer": "docs",
+          "reason": "Le cadrage, les réunions et les décisions sont au même endroit."
+        },
+        {
+          "document": "Procédures de l'équipe",
+          "situation": "Elles changent plusieurs fois par an.",
+          "answer": "docs",
+          "reason": "Les pages sont reliées entre elles et faciles à tenir à jour."
+        },
+        {
+          "document": "Rapport annuel",
+          "situation": "Il sera imprimé, avec une couverture et une charte à respecter.",
+          "answer": "word",
+          "reason": "La mise en page avancée n'est pas le métier de Docs."
+        },
+        {
+          "document": "Note collective",
+          "situation": "Vous la rédigez à cinq, et elle doit respecter un modèle.",
+          "answer": "both",
+          "reason": "Écrivez-la à plusieurs dans Docs, puis exportez-la pour la mise en forme."
+        },
+        {
+          "document": "Compte rendu interne",
+          "answer": "docs",
+          "reason": "Il se partage par lien, puis se commente et se corrige au fil de l'eau."
+        }
+      ],
+      "quiz": {
+        "progress": "Document {current} sur {total}",
+        "prompt": "Choisissez l'outil le plus adapté à ce document.",
+        "hint": "Faites glisser le document à gauche pour Docs, à droite pour le traitement de texte.",
+        "keyboardHint": "Au clavier : {left} ou {right}.",
+        "choose": "Choisir",
+        "yourAnswer": "Votre réponse",
+        "right": "Bien vu.",
+        "wrong": {
+          "docs": "Plutôt Docs.",
+          "word": "Plutôt un traitement de texte."
+        },
+        "both": "Les deux, en fait.",
+        "next": "Document suivant",
+        "finish": "Voir mon score",
+        "score": "{score} sur {total}",
+        "perfect": "{score} sur {total}, sans faute.",
+        "summary": "Dans le doute, commencez dans Docs : vous pourrez toujours exporter votre document vers un traitement de texte.",
+        "restart": "Recommencer",
+        "cta": {
+          "title": "Parcourir la galerie de modèles",
+          "url": "https://docs.numerique.gouv.fr/docs/6de1e458-088f-4c71-a58d-b8606e7b1b64/"
+        }
+      },
+      "table": {
+        "title": "Voir toutes les réponses",
         "document": "Document",
         "tool": "Outil",
         "reason": "Pourquoi"
       },
-      "rows": [
-        {
-          "document": "Notes de réunion",
-          "tool": "Docs",
-          "docs": true,
-          "reason": "Prises sur le vif, à plusieurs"
-        },
-        {
-          "document": "Compte rendu interne",
-          "tool": "Docs",
-          "docs": true,
-          "reason": "Partagé par lien, commenté et corrigé au fil de l'eau"
-        },
-        {
-          "document": "Wiki projet",
-          "tool": "Docs",
-          "docs": true,
-          "reason": "Cadrage, réunions et décisions au même endroit"
-        },
-        {
-          "document": "Documentation d'équipe, procédures",
-          "tool": "Docs",
-          "docs": true,
-          "reason": "Pages reliées entre elles, une seule version à jour"
-        },
-        {
-          "document": "Brouillon d'une note collective",
-          "tool": "Docs, puis export",
-          "docs": true,
-          "reason": "Rédaction à plusieurs, mise en forme finale ensuite"
-        },
-        {
-          "document": "Rapport mis en page pour publication",
-          "tool": "Traitement de texte",
-          "docs": false,
-          "reason": "Mise en page avancée"
-        },
-        {
-          "document": "Courrier officiel, arrêté",
-          "tool": "Traitement de texte",
-          "docs": false,
-          "reason": "Modèle à en-tête, version signée qui fait foi"
-        }
-      ],
       "footnote": "Vous pouvez passer de l'un à l'autre : importez un fichier .docx, exportez en .docx, .odt ou PDF.",
       "link": {
         "title": "Lire le guide « Quand utiliser Docs »",
