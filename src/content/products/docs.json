@@ -25,7 +25,7 @@
     },
     "hero": {
       "title": "L'outil de prise de notes collaborative des agents de l'État.",
-      "subtitle": "Écrivez à plusieurs en direct, sans jamais chercher la bonne version. Pour vos réunions, vos projets et votre documentation.",
+      "subtitle": "Écrivez à plusieurs dans le même document et gardez l'information au même endroit. Pour vos réunions, vos projets et votre documentation.",
       "alt_banner": "",
       "image": {
         "src": "docs/hero-reunion.png",
@@ -74,8 +74,8 @@
       }
     },
     "single_version": {
-      "title": "Une seule version, parce que tout le monde écrit en même temps.",
-      "content": "Vous voyez vos collègues écrire en direct, dans le même paragraphe s'il le faut. Personne n'attend son tour, rien n'est verrouillé, et il n'y a aucune copie à fusionner. Si votre connexion coupe, continuez : vos modifications se synchronisent à son retour.",
+      "title": "Collaborez sur la même version.",
+      "content": "Vous voyez vos collègues écrire en direct, dans le même paragraphe s'il le faut. Personne n'attend son tour, rien n'est verrouillé, et il n'y a aucune copie à fusionner. Si votre connexion coupe, continuez à écrire : vos modifications sont partagées quand vous revenez en ligne.",
       "before": {
         "title": "Par mail",
         "files": [
@@ -387,8 +387,8 @@
         },
         {
           "type": "",
-          "title": "De Docs à L'Assistant.",
-          "description": "Collez le lien d'une note et demandez comment la rendre plus convaincante. L'Assistant la lit, cherche sur le web et cite ses sources.",
+          "title": "Faites lire votre doc à L'Assistant.",
+          "description": "Collez le lien d'une note et demandez comment la rendre plus convaincante. L'Assistant cherche sur le web et cite ses sources.",
           "link": {
             "label": "Utiliser L'Assistant",
             "url": "https://docs.numerique.gouv.fr/docs/04420005-84f1-43d8-8761-0e8148cfc5eb/"
@@ -400,8 +400,8 @@
         },
         {
           "type": "",
-          "title": "De L'Assistant à Docs.",
-          "description": "Demandez un déroulé d'atelier, un plan ou une synthèse, puis ouvrez la réponse dans un doc pour l'ajuster et la partager.",
+          "title": "Terminez dans Docs ce que L'Assistant a commencé.",
+          "description": "Demandez un déroulé d'atelier, un plan ou une synthèse, puis ouvrez la réponse dans un doc pour l'ajuster, avec vos collègues si besoin.",
           "image": {
             "src": "docs/assistant-vers-docs.png",
             "alt": ""
@@ -472,7 +472,8 @@
       ]
     },
     "cta": {
-      "description": "Ouvrez un doc pour votre prochaine réunion.",
+      "title": "Qui prend les notes ?",
+      "description": "Toute l'équipe, dans le même doc, dès la prochaine réunion.",
       "button": {
         "title_desktop": "Commencer sur Docs",
         "title_mobile": "Commencer sur Docs",

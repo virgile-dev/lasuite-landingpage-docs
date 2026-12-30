@@ -8,12 +8,14 @@ export type ProductContent = Record<string, any>
 
 export const Features: React.FC<{
   productContentFeatures?: ProductContent
+  /** use brand to set the section apart from a gray one next to it */
+  background?: 'gray' | 'brand'
   /** rendered under the cards, on the same background */
   children?: React.ReactNode
-}> = ({ productContentFeatures, children }) => {
+}> = ({ productContentFeatures, background = 'gray', children }) => {
   if (!productContentFeatures) return null
   return (
-    <div className="bg-gray-025">
+    <div className={background === 'brand' ? 'bg-brand-050' : 'bg-gray-025'}>
       <div className="pt-12 md:pt-[120px] md:flex justify-between max-w-container mx-auto w-[100%] px-6 md:px-3 xl:px-0 pb-12">
         <div>
           <h3 className="text-greyscale-800 md:text-[2.75rem] text-3xl sm:leading-[42px] md:leading-[48px] font-bold pb-4 md:pb-0">

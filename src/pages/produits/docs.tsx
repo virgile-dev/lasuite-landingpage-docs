@@ -53,6 +53,9 @@ export default function DocsPage({ statusBanner }: StatusBannerPageProps) {
         </Features>
       </FadeInSection>
       <FadeInSection>
+        <Features productContentFeatures={localized.ai} background="brand" />
+      </FadeInSection>
+      <FadeInSection>
         <Testimonials
           testimonials={localized.testimonials || []}
           startWithFirst
@@ -63,9 +66,6 @@ export default function DocsPage({ statusBanner }: StatusBannerPageProps) {
       </FadeInSection>
       <FadeInSection>
         <Upcoming {...localized.upcoming} />
-      </FadeInSection>
-      <FadeInSection>
-        <Features productContentFeatures={localized.ai} />
       </FadeInSection>
       <FadeInSection className="md:pt-[120px]">
         <BlockFAQ {...localized.faq} />

@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { Button } from '@/components/ui-kit-v2/Button'
 
 type CTAData = {
+  title?: string
   description?: string
   button?: {
     title_desktop?: string
@@ -19,11 +20,21 @@ type CTAData = {
 const focusOnBrand =
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
 
-export const CTA: React.FC<CTAData> = ({ description, button, image }) => {
+export const CTA: React.FC<CTAData> = ({
+  title,
+  description,
+  button,
+  image,
+}) => {
   return (
     <div className="bg-brand-550 ">
       <div className="max-w-container mt-16 md:mt-0 mx-auto w-[100%] md:flex flex-col md:flex-row items-center justify-between gap-8 py-12 md:py-0 px-6 xl:px-0">
-        <div className="flex-1 text-white">
+        <div className={`flex-1 text-white ${title ? 'md:py-8' : ''}`}>
+          {title && (
+            <h3 className="mb-2 text-3xl lg:text-[2.75rem] lg:leading-[48px] font-bold text-white text-balance">
+              {title}
+            </h3>
+          )}
           {description && (
             <p
               className="text-xl md:text-xl mb-4"
@@ -56,7 +67,9 @@ export const CTA: React.FC<CTAData> = ({ description, button, image }) => {
           )}
         </div>
         {image && image.src && (
-          <div className="hidden md:block flex-shrink-0">
+          <div
+            className={`hidden md:block flex-shrink-0 ${title ? 'self-end' : ''}`}
+          >
             <Image
               src={`/assets/products/${image.src}`}
               alt={image.alt}
