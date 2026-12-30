@@ -185,7 +185,7 @@ export const LASUITE_PRODUCTS: Record<
     caption:
       'la solution de prise de notes collaboratives qui vous permet de vous concentrer sur votre contenu',
     description:
-      "L'outil de prise de notes collaborative : écrivez à plusieurs en direct, sans jamais chercher la bonne version.",
+      "L'outil de prise de notes collaborative, pour vos réunions et vos projets.",
   },
   Messagerie: {
     displayDetails: true,
